@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI Course Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: fixed header with progress, left module navigator, right reading pane. Parts are color-coded A–H. */
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#1b1f2e; --muted:#5d6478; --line:#e2e5ee; --accent:#3b5bdb;
+  --code-bg:#14182a; --code-ink:#e6e9f5;
+  --old:#b42318; --old-bg:#fdecea; --now:#1f6f43; --now-bg:#e6f4ec;
+  --pA:#3b6fd4; --pB:#0e8f8a; --pC:#7b4fd0; --pD:#b7790c; --pE:#2e8b4f; --pF:#c0407e; --pG:#d25a2c; --pH:#4a5470;
+  --font-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1220; --surface:#171b2e; --ink:#e8eaf4; --muted:#a3a9c0; --line:#2a3049; --accent:#8ea2ff;
+    --code-bg:#0a0d18; --code-ink:#e6e9f5;
+    --old:#ff8a7a; --old-bg:#3a1a19; --now:#7fd6a2; --now-bg:#15301f;
+    --pA:#7ea4ff; --pB:#4fd1c5; --pC:#b597ff; --pD:#f0b445; --pE:#6fd38f; --pF:#f08cbc; --pG:#ff9a6b; --pH:#a8b1d0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1220; --surface:#171b2e; --ink:#e8eaf4; --muted:#a3a9c0; --line:#2a3049; --accent:#8ea2ff;
+  --code-bg:#0a0d18; --code-ink:#e6e9f5;
+  --old:#ff8a7a; --old-bg:#3a1a19; --now:#7fd6a2; --now-bg:#15301f;
+  --pA:#7ea4ff; --pB:#4fd1c5; --pC:#b597ff; --pD:#f0b445; --pE:#6fd38f; --pF:#f08cbc; --pG:#ff9a6b; --pH:#a8b1d0;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;display:flex;flex-direction:column}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+header.top h1{font-family:var(--font-display);font-size:22px;line-height:1.2;margin:0;letter-spacing:-0.01em;text-wrap:balance}
+header.top .sub{color:var(--muted);font-size:13px}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.prog .bar{width:160px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.app{flex:1;min-height:0;display:grid;grid-template-columns:310px 1fr}
+nav.side{border-right:1px solid var(--line);overflow-y:auto;background:var(--surface);padding:12px 10px 40px}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.35}
+.navbtn:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.navbtn[aria-current="true"]{background:color-mix(in srgb,var(--pc) 16%,transparent);font-weight:600}
+.navbtn .num{font-family:var(--font-mono);font-size:12px;color:var(--pc);min-width:26px}
+.navbtn .tick{margin-left:auto;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.navbtn.done .tick{background:var(--pc);border-color:var(--pc)}
+.partlbl{display:flex;align-items:center;gap:8px;margin:16px 10px 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--pc)}
+.partlbl::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--pc)}
+main.pane{overflow-y:auto;padding:28px clamp(16px,4vw,48px) 80px}
+.wrap{max-width:900px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--pc);letter-spacing:.03em;text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--pc)}
+h2.title{font-family:var(--font-display);font-size:34px;line-height:1.15;margin:6px 0 10px;letter-spacing:-0.015em;text-wrap:balance}
+h3{font-family:var(--font-display);font-size:20px;margin:30px 0 12px;text-wrap:balance}
+.lead{font-size:17px;max-width:65ch;margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:8px}
+.lvl{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-weight:500;color:var(--ink)}
+.dots{display:inline-flex;gap:3px}
+.dots b{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots b.on{background:var(--pc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.chip.mod{border-color:color-mix(in srgb,var(--pc) 45%,var(--line));color:var(--ink)}
+.chip.mod .n{font-family:var(--font-mono);font-size:11px;color:var(--pc)}
+.chip.term{cursor:default;font-family:var(--font-mono);font-size:12px}
+.connect{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;color:var(--muted);padding:12px 14px;border:1px dashed var(--line);border-radius:10px}
+ol.lessons{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:l}
+ol.lessons li{counter-increment:l;display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:0}
+ol.lessons li::before{content:counter(l);font-family:var(--font-mono);font-weight:500;color:var(--pc);font-size:15px;grid-row:span 3}
+.lt{font-weight:600}
+.ld{color:var(--muted);font-size:15px}
+.lab{justify-self:start;font-family:var(--font-mono);font-size:12px;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--pc) 12%,transparent);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{margin:0 0 10px;font-size:15px}
+ul.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.check li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:15px}
+ul.check li::before{content:"";width:14px;height:14px;margin-top:4px;border:2px solid var(--pc);border-radius:4px}
+.codebox{position:relative;margin-top:8px}
+.codebox pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.55}
+.codebox .cap{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:6px}
+.copy{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 10px;font-size:12px;cursor:pointer}
+table.on{width:100%;border-collapse:separate;border-spacing:0 8px}
+table.on td{vertical-align:top;padding:10px 12px;font-size:15px;background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+table.on td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px;width:46%}
+table.on td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.05em;padding:1px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.tag.old{background:var(--old-bg);color:var(--old)}
+.tag.now{background:var(--now-bg);color:var(--now)}
+.oldtxt{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--old) 60%,transparent)}
+.iq{display:grid;gap:8px}
+.iq .row{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:15px}
+.iq .row .who{font-size:12px;font-weight:600;color:var(--pc);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.crux{margin-top:10px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--pc) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--pc) 35%,var(--line))}
+.crux b{color:var(--pc)}
+ul.src{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px}
+.btn.primary{background:var(--pc);border-color:var(--pc);color:#fff}
+label.mark{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+/* overview */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.rule{padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:15px}
+.rule b{display:block;font-family:var(--font-display);font-size:16px;margin-bottom:4px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.part{text-align:left;border:1px solid var(--line);border-top:5px solid var(--pc);background:var(--surface);border-radius:12px;padding:12px 14px;cursor:pointer}
+.part .pl{font-family:var(--font-mono);font-size:12px;color:var(--pc)}
+.part .pn{font-family:var(--font-display);font-size:17px;font-weight:600;margin:2px 0 4px}
+.part .pd{font-size:14px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative}
+.stage .sh{font-family:var(--font-display);font-weight:600;font-size:15px}
+.stage .ss{font-size:13px;color:var(--muted)}
+.stage:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;background:var(--bg);line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--muted);align-items:center}
+.note{font-size:14px;color:var(--muted)}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  nav.side{max-height:38vh;border-right:0;border-bottom:1px solid var(--line)}
+  .grid2{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .stage:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}
+  .iq .row{grid-template-columns:1fr}
+  .prog{margin-left:0}
+  h2.title{font-size:28px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Agentic AI Engineering, zero to Staff</h1>
+    <div class="sub">22 modules in 8 parts · every topic checked against official docs on 14 Nov 2026</div>
+  </div>
+  <div class="prog" aria-live="polite"><span id="progtxt">0 of 22 done</span><span class="bar"><i id="progbar"></i></span></div>
+</header>
+<div class="app">
+  <nav class="side" id="nav" aria-label="Modules"></nav>
+  <main class="pane" id="pane" tabindex="-1"></main>
+</div>
+<script>
+const PARTS = [
+  {id:"A", name:"Foundations", c:"--pA", adds:"You, Python, and a picture of what an agent is."},
+  {id:"B", name:"Talk to a model", c:"--pB", adds:"One API call, good prompts, reliable JSON back."},
+  {id:"C", name:"Agent core", c:"--pC", adds:"Tools + the loop + memory. Your first real agent."},
+  {id:"D", name:"Knowledge (RAG)", c:"--pD", adds:"Lets the agent answer from your documents, with citations."},
+  {id:"E", name:"Connect (MCP)", c:"--pE", adds:"Plugs tools in through one open standard."},
+  {id:"F", name:"Architecture", c:"--pF", adds:"Patterns, multi-agent, and frameworks, chosen on purpose."},
+  {id:"G", name:"Production", c:"--pG", adds:"Evals, tracing, security, cost. Makes it trustworthy."},
+  {id:"H", name:"Mastery", c:"--pH", adds:"A real capstone and Staff-level interview practice."}
+];
+const LV = {1:"Novice",2:"Beginner",3:"Intermediate",4:"Advanced",5:"Staff"};
+
+const L = {
+  effective:["Building effective agents (Anthropic Engineering)","https://www.anthropic.com/engineering/building-effective-agents"],
+  context:["Effective context engineering for AI agents (Anthropic Engineering)","https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"],
+  toolsfor:["Writing tools for agents (Anthropic Engineering)","https://www.anthropic.com/engineering/writing-tools-for-agents"],
+  multi:["How we built our multi-agent research system (Anthropic Engineering)","https://www.anthropic.com/engineering/multi-agent-research-system"],
+  evals:["Demystifying evals for AI agents (Anthropic Engineering)","https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"],
+  start:["Get started: first API call (Claude Platform Docs)","https://platform.claude.com/docs/en/get-started"],
+  intro:["Intro to Claude and model choice (Claude Platform Docs)","https://platform.claude.com/docs/en/intro-to-claude"],
+  apiov:["API overview (Claude Platform Docs)","https://platform.claude.com/docs/en/api/overview"],
+  docs:["Claude Platform Docs home (context management, caching, batches)","https://platform.claude.com/docs"],
+  prompt:["Prompt engineering overview (Claude Docs)","https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"],
+  so:["Structured outputs (Claude Platform Docs)","https://platform.claude.com/docs/en/build-with-claude/structured-outputs"],
+  strict:["Strict tool use (Claude Platform Docs)","https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"],
+  tooluse:["Tool use with Claude (Claude Platform Docs)","https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"],
+  stop:["Handling stop reasons (Claude Platform Docs)","https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"],
+  embed:["Embeddings (Claude Platform Docs, points to Voyage AI)","https://platform.claude.com/docs/en/build-with-claude/embeddings"],
+  ctxret:["Introducing Contextual Retrieval (Anthropic)","https://www.anthropic.com/news/contextual-retrieval"],
+  chroma:["Chroma vector database (GitHub)","https://github.com/chroma-core/chroma"],
+  mcpspec:["MCP specification 2026-07-28","https://modelcontextprotocol.io/specification/2026-07-28"],
+  mcpchg:["MCP 2026-07-28 changelog","https://modelcontextprotocol.io/specification/2026-07-28/changelog"],
+  mcpblog:["MCP 2026-07-28 release post (MCP blog)","https://blog.modelcontextprotocol.io/posts/2026-07-28/"],
+  mcppy:["MCP Python SDK v2 docs","https://py.sdk.modelcontextprotocol.io/v2/"],
+  mcpmig:["MCP Python SDK v1 → v2 migration guide","https://py.sdk.modelcontextprotocol.io/v2/migration/"],
+  a2a:["A2A protocol specification (Linux Foundation)","https://a2a-protocol.org/latest/specification/"],
+  a2agh:["A2A on GitHub (a2aproject)","https://github.com/a2aproject/A2A"],
+  sdk:["Claude Agent SDK overview (Claude Platform Docs)","https://platform.claude.com/docs/en/agent-sdk/overview"],
+  sdkmig:["Claude Code SDK → Agent SDK migration guide","https://platform.claude.com/docs/en/agent-sdk/migration-guide"],
+  langgraph:["LangGraph (GitHub)","https://github.com/langchain-ai/langgraph"],
+  otel:["OpenTelemetry GenAI semantic conventions (GitHub)","https://github.com/open-telemetry/semantic-conventions-genai"],
+  owaspA:["OWASP Top 10 for Agentic Applications 2026","https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"],
+  owasp:["OWASP GenAI Security Project (LLM Top 10 2026)","https://genai.owasp.org"],
+  py:["The Python Tutorial (python.org)","https://docs.python.org/3/tutorial/"],
+  py315:["What's new in Python 3.15 (python.org)","https://docs.python.org/3.15/whatsnew/3.15.html"],
+  uv:["uv: Python package and project manager (Astral)","https://docs.astral.sh/uv/"],
+  pyd:["Pydantic documentation","https://docs.pydantic.dev/latest/"],
+  fastapi:["FastAPI documentation","https://fastapi.tiangolo.com"],
+  academy:["Anthropic Academy (free courses)","https://anthropic.skilljar.com"]
+};
+
+const M = [
+{id:"m00",part:"A",title:"Setup and the mental model",lv:1,time:"2–3 days",
+ why:"Before any code, get one picture fixed in your head: an agent is a language model that uses tools in a loop. Everything else in this course hangs off that picture.",
+ builds:[],feeds:["m01","m07"],
+ lessons:[
+  ["What an agent is","An LLM decides; tools act; a loop repeats until done. Learn Anthropic’s split between workflows (fixed code paths) and agents (the model picks the path).","notes/00_what_is_an_agent.md"],
+  ["Install your tools","VS Code, Git, and uv (installs Python and packages for you). Make one repo for the whole course.","README.md"],
+  ["Project skeleton","uv init, a .env file for secrets, a .env.example to commit, and .gitignore so keys never reach Git.",".env.example"],
+  ["Get an API key","Create a Claude Console account and an API key. Store it as ANTHROPIC_API_KEY. You won’t call it until Module 03.",".env"],
+  ["Run the loop with a fake brain","No AI yet. A plain if/else ‘brain’ asks for tools, your code runs them, results go back into a message list.","m00_agent_loop_no_ai.py"]
+ ],
+ done:["You can draw think → act → observe → repeat from memory","You can say who actually runs a tool (your code, never the model)","Your repo has .env ignored and .env.example committed"],
+ terms:["agent","workflow","tool","loop","stop condition","environment variable"],
+ code:{cap:"The whole idea in 10 lines (fake brain, no AI)",src:`messages = [{"role": "user", "content": question}]
+for step in range(5):                      # safety brake
+    decision = brain(messages)             # THINK
+    if decision["stop_reason"] == "end_turn":
+        break                              # done
+    result = TOOLS[decision["tool"]](**decision["input"])   # ACT
+    messages.append({"role": "assistant", "content": decision})
+    messages.append({"role": "tool_result", "content": result})  # OBSERVE`},
+ on:[["pip + venv + requirements.txt as the default setup","uv + pyproject.toml + uv.lock. pip still works; uv is the faster modern default."]],
+ iq:{q:[["Novice","What is an AI agent?"],["Beginner","How is an agent different from a chatbot?"],["Advanced","When would you not use an agent?"],["Staff","How do you decide between a fixed workflow and an autonomous agent for a business process?"]],
+   crux:"An agent is an LLM using tools in a loop, choosing its own next step. Use one only when the steps can’t be predicted in advance; if you can draw the decision tree, build the tree as code."},
+ links:["effective","uv","start"]},
+
+{id:"m01",part:"A",title:"Python, just enough for agents",lv:1,time:"2–3 weeks",
+ why:"Agent code is mostly lists of dictionaries, functions, and JSON. Learn exactly that slice of Python, one tiny runnable file per idea.",
+ builds:["m00"],feeds:["m03"],
+ lessons:[
+  ["Values and control flow","Variables, f-strings, if/else, for loops. Print everything.","m01_l1_basics.py"],
+  ["Lists and dicts","The shape every LLM API speaks: messages is a list of dicts.","m01_l2_lists_dicts.py"],
+  ["Functions and **kwargs","How TOOLS[name](**args) turns a dict into function arguments.","m01_l3_functions.py"],
+  ["JSON and files","json.loads / json.dumps, pathlib, reading and writing files.","m01_l4_json_files.py"],
+  ["Errors","try/except, raising errors, and why a tool should return an error message instead of crashing the agent.","m01_l5_errors.py"],
+  ["Modules and packages","imports, if __name__ == \"__main__\", uv add to install libraries.","m01_l6_modules.py"],
+  ["Type hints, dataclasses, Pydantic","Typed models are how you describe tool inputs and expected outputs.","m01_l7_pydantic.py"],
+  ["HTTP and async","Calling a web API with httpx; async/await basics, needed later for MCP and the Agent SDK.","m01_l8_async_http.py"]
+ ],
+ done:["From a blank file: load a JSON list of tasks, validate each with Pydantic, run a function per task","A bad record prints a clear error and the script keeps going","You can explain what await does in one sentence"],
+ terms:["list","dict","**kwargs","JSON","exception","type hint","Pydantic model","async/await"],
+ code:null,
+ on:[["Python 3.10 for new projects","3.10 reached end of life in Oct 2026. Start on 3.13 or 3.14 (most libraries ready); 3.15 shipped 9 Oct 2026. The Claude Agent SDK needs 3.10+."]],
+ iq:{q:[["Novice","Why do we use Pydantic?"],["Beginner","What does **kwargs do?"],["Advanced","When would you make agent code async?"],["Staff","How do you keep a Python agent codebase typed and testable as five teams contribute tools?"]],
+   crux:"Agents pass structured data between a model and code. Typed models (Pydantic) catch bad data at the boundary, and async lets slow I/O like tool calls run without blocking."},
+ links:["py","pyd","uv","py315"]},
+
+{id:"m02",part:"A",title:"How LLMs work, just enough",lv:1,time:"3–4 days",
+ why:"You don’t need to train models, but you must understand tokens, the context window, and why the API forgets. Most agent bugs trace back to these three.",
+ builds:["m01"],feeds:["m03","m04","m08"],
+ lessons:[
+  ["Tokens","Text is split into tokens; price, speed, and limits are all counted in tokens.","notes/02_tokens.md"],
+  ["Next-token prediction","Why the same prompt can give different answers, and what sampling settings change.","notes/02_prediction.md"],
+  ["The context window","Everything the model can see in one call. The API keeps no memory: you resend the history every time.","notes/02_context.md"],
+  ["Roles","system, user, assistant. What each one is for.","notes/02_roles.md"],
+  ["Model tiers","Big and smart (Opus), balanced (Sonnet), small and fast (Haiku). Picking by quality, speed, and cost.","notes/02_models.md"],
+  ["Hallucination and grounding","Why models invent facts, and why tools and RAG exist to ground them.","notes/02_grounding.md"],
+  ["Extended thinking","Letting the model reason before answering, and when it’s worth the extra tokens.","notes/02_thinking.md"]
+ ],
+ done:["You can explain why the model ‘forgets’ between API calls","You can say what happens when a conversation outgrows the context window","You can name the trade-off between a large and a small model"],
+ terms:["token","context window","stateless API","system prompt","sampling","hallucination","grounding","latency"],
+ code:null,on:[],
+ iq:{q:[["Novice","Why does an LLM hallucinate?"],["Beginner","What happens when a chat exceeds the context window?"],["Advanced","Why is the Messages API stateless, and what does that cost you?"],["Staff","How would you pick models for a high-volume agent with a strict latency budget?"]],
+   crux:"The model only knows what is in its context for this one call. Memory, facts, and freshness are your job: you put the right tokens in the window."},
+ links:["intro","context"]},
+
+{id:"m03",part:"B",title:"Your first LLM API call",lv:2,time:"1 week",
+ why:"This is the one call every agent is built from. Get it working, then make it remember, stream, and survive errors.",
+ builds:["m01","m02"],feeds:["m04","m05","m06"],
+ lessons:[
+  ["Install the SDK","uv add anthropic. The client reads ANTHROPIC_API_KEY on its own.","m03_l1_first_call.py"],
+  ["messages.create","model, max_tokens, messages. Read the content blocks that come back.","m03_l1_first_call.py"],
+  ["Multi-turn chat","Append the assistant reply and resend the whole history.","m03_l2_chat_loop.py"],
+  ["System prompts","Give the model a role and rules that apply to every turn.","m03_l3_system.py"],
+  ["Streaming","Print words as they arrive so the user isn’t staring at a blank screen.","m03_l4_stream.py"],
+  ["Usage and cost","Read usage.input_tokens and output_tokens; print cost per turn.","m03_l5_usage.py"],
+  ["Errors and retries","Rate limits (429), overloads, timeouts. Retry with backoff, not in a tight loop.","m03_l6_retries.py"],
+  ["stop_reason","end_turn, max_tokens, and a first look at tool_use.","m03_l7_stop_reason.py"]
+ ],
+ done:["From a blank file: a terminal chatbot that remembers the conversation","It prints tokens used per turn","It survives a forced error (bad key, tiny max_tokens) with a clear message"],
+ terms:["Messages API","content block","stop_reason","streaming","rate limit","exponential backoff"],
+ code:{cap:"m03_l1_first_call.py",src:`import anthropic
+
+client = anthropic.Anthropic()          # reads ANTHROPIC_API_KEY
+
+message = client.messages.create(
+    model="claude-sonnet-5-5",
+    max_tokens=1000,
+    messages=[{"role": "user", "content": "Explain an AI agent in one sentence."}],
+)
+
+for block in message.content:           # a reply is a list of blocks
+    if block.type == "text":
+        print(block.text)
+
+print(message.stop_reason, message.usage.input_tokens, message.usage.output_tokens)`},
+ on:[["Text Completions API with \"Human:/Assistant:\" prompt strings","Messages API with role-based messages and content blocks."],["docs.anthropic.com links","platform.claude.com/docs (old URLs still resolve to the same pages)."]],
+ iq:{q:[["Novice","Walk me through one API call."],["Beginner","How do you make a chatbot remember earlier messages?"],["Advanced","How do you handle rate limits and timeouts in production?"],["Staff","Design a retry policy that doesn’t make an outage worse."]],
+   crux:"Every call is independent: you send the full message list and get content blocks plus a stop_reason back. Memory is the list you keep; resilience is backoff with jitter, limits, and timeouts."},
+ links:["start","apiov","stop"]},
+
+{id:"m04",part:"B",title:"Prompt engineering, then context engineering",lv:2,time:"1 week",
+ why:"Clear instructions are the cheapest quality boost you have. Then you’ll learn the bigger skill: choosing everything that goes into the context window, not just the prompt.",
+ builds:["m03"],feeds:["m05","m08","m13"],
+ lessons:[
+  ["Be clear and direct","Write it the way you’d brief a smart new colleague with no background.","m04_l1_clarity.py"],
+  ["Examples","A few diverse examples beat a long list of edge cases.","m04_l2_examples.py"],
+  ["XML tags","Separate instructions, data, and examples so the model can’t mix them up.","m04_l3_xml.py"],
+  ["Roles in the system prompt","Set expertise and tone once.","m04_l4_role.py"],
+  ["Let it think","Ask for reasoning first, or turn on extended thinking for hard steps.","m04_l5_thinking.py"],
+  ["Prompt chaining","Split a hard task into steps; each output feeds the next.","m04_l6_chain.py"],
+  ["Prompts as code","Templates in files, versioned in Git, tested on fixed inputs.","prompts/support_v1.md"],
+  ["Context engineering","The ‘right altitude’ system prompt, few tools with clear jobs, and pulling data in just in time.","notes/04_context_engineering.md"]
+ ],
+ done:["You rewrote a vague prompt and proved it better on 10 fixed test inputs","Your prompts live in files under version control","You can explain context rot in two sentences"],
+ terms:["few-shot","XML tags","system prompt","prompt chaining","context engineering","context rot","attention budget"],
+ code:null,
+ on:[["Hunting for magic phrasing","Context engineering: curate the smallest set of high-signal tokens for each step (Anthropic, Sep 2025)."]],
+ iq:{q:[["Novice","What makes a good prompt?"],["Beginner","Why use examples and XML tags?"],["Advanced","What is the difference between prompt engineering and context engineering?"],["Staff","How do you version, test, and roll out prompt changes across a team?"]],
+   crux:"Quality comes from what the model sees. A prompt is one part; context engineering decides every token in the window, because more context can make the model worse (context rot)."},
+ links:["prompt","context"]},
+
+{id:"m05",part:"B",title:"Structured output",lv:2,time:"3–4 days",
+ why:"Programs need data, not prose. Make the model return JSON that matches a schema every time, then check the values are actually right.",
+ builds:["m03","m04"],feeds:["m06","m16"],
+ lessons:[
+  ["Why free text breaks code","Parsing errors, missing fields, wrong types.","m05_l1_problem.py"],
+  ["JSON outputs","Pass a JSON Schema with output_config; the response is constrained to it.","m05_l2_json_schema.py"],
+  ["Pydantic in, typed object out","client.messages.parse() with a Pydantic model.","m05_l3_pydantic.py"],
+  ["Strict tool use","strict: true guarantees tool inputs match the schema.","m05_l4_strict_tools.py"],
+  ["Valid isn’t correct","Valid JSON can still hold wrong values. Add business checks.","m05_l5_validate.py"],
+  ["Extraction lab","Messy emails or invoices in, clean typed records out.","m05_l6_extractor.py"]
+ ],
+ done:["Extractor returns a validated object for 20 messy inputs with zero parse errors","You can explain the gap between schema-valid and correct"],
+ terms:["JSON Schema","constrained decoding","Pydantic","strict tool use","validation"],
+ code:{cap:"m05_l2_json_schema.py (key part)",src:`response = client.messages.create(
+    model="claude-sonnet-5-5",
+    max_tokens=1024,
+    messages=[{"role": "user",
+               "content": "Extract: Invoice 4411 from Acme, $1,200, due Dec 1"}],
+    output_config={
+        "format": {
+            "type": "json_schema",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "invoice_id": {"type": "string"},
+                    "vendor": {"type": "string"},
+                    "amount_usd": {"type": "number"},
+                    "due_date": {"type": "string"},
+                },
+                "required": ["invoice_id", "vendor", "amount_usd", "due_date"],
+                "additionalProperties": False,
+            },
+        }
+    },
+)`},
+ on:[["Ask for JSON in the prompt, then regex or json.loads with retries","Structured outputs (GA since Nov 2025): schema-constrained decoding, plus strict tool use."]],
+ iq:{q:[["Novice","How do you get JSON from an LLM?"],["Beginner","How do you guarantee the JSON is valid?"],["Advanced","The JSON is valid but the values are wrong. Now what?"],["Staff","How do you change an output schema without breaking every downstream consumer?"]],
+   crux:"Constrained decoding makes the shape guaranteed; it says nothing about truth. Validate values with code and evals, and version schemas like an API."},
+ links:["so","strict","pyd"]},
+
+{id:"m06",part:"C",title:"Tool use (function calling)",lv:3,time:"1 week",
+ why:"Tools are how a model touches the world. The model asks for a tool by name; your code runs it and sends the result back.",
+ builds:["m03","m05"],feeds:["m07","m12"],
+ lessons:[
+  ["Define a tool","name, description, input_schema. The description is a prompt: write it carefully.","m06_l1_define.py"],
+  ["The round trip","stop_reason is tool_use → you run the function → send a tool_result in a user message → final answer.","m06_l2_round_trip.py"],
+  ["Several tools","How the model picks one, and why overlapping tools confuse it.","m06_l3_multi.py"],
+  ["Parallel calls","One reply can ask for several tools; return all results together.","m06_l4_parallel.py"],
+  ["Tool errors","Return the error as a tool_result with is_error, so the model can recover.","m06_l5_errors.py"],
+  ["tool_choice","auto, any, a specific tool, or none.","m06_l6_choice.py"],
+  ["Client vs server tools","Your functions vs tools Anthropic runs for you, like web search.","m06_l7_server_tools.py"],
+  ["Designing good tools","Clear purpose, small token-efficient outputs, helpful error text.","notes/06_tool_design.md"]
+ ],
+ done:["From a blank file: a weather + calculator assistant","A tool that throws is reported back and the model recovers","You can explain why the model never executes code itself"],
+ terms:["tool_use block","tool_result","input_schema","tool_choice","parallel tool use","client tool","server tool"],
+ code:{cap:"m06_l1_define.py: a tool definition",src:`tools = [{
+    "name": "get_weather",
+    "description": "Get the current weather for a city. "
+                   "Use when the user asks about weather or temperature.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "city": {"type": "string", "description": "City name, e.g. Chicago"}
+        },
+        "required": ["city"],
+    },
+}]`},
+ on:[["OpenAI’s functions / function_call request fields","tools / tool_choice. Same idea across providers: schema in, structured call out."]],
+ iq:{q:[["Novice","What is function calling?"],["Beginner","Does the model run the tool?"],["Advanced","How do you design tools an agent uses well?"],["Staff","An agent picks the wrong tool 15% of the time. How do you find out why and fix it?"]],
+   crux:"The model only emits a structured request; your code runs it and returns the result. Tool quality is mostly description, scope, and output design, measured with evals."},
+ links:["tooluse","toolsfor","strict"]},
+
+{id:"m07",part:"C",title:"The agent loop: your first real agent",lv:3,time:"1 week",
+ why:"Put the fake brain from Module 00 aside and plug in Claude. A loop around tool use is all an agent is.",
+ builds:["m00","m06"],feeds:["m08","m13","m15"],
+ lessons:[
+  ["Swap in the real brain","Same loop as Module 00, now calling Claude with tools.","m07_l1_agent.py"],
+  ["Stop conditions","Stop on end_turn; always keep a max-steps brake.","m07_l1_agent.py"],
+  ["ReAct","Reason, act, observe. Read the transcript to see it happen.","m07_l2_react_trace.py"],
+  ["pause_turn","Long server-tool turns can pause; continue them correctly.","m07_l3_pause_turn.py"],
+  ["Human approval","Ask a person before risky actions (delete, send, pay).","m07_l4_approval.py"],
+  ["Log every step","Write each model call and tool call to a file. This becomes tracing in Module 17.","m07_l5_logging.py"],
+  ["The SDK tool runner","Only after writing it yourself: let the SDK run the loop and compare.","m07_l6_tool_runner.py"]
+ ],
+ done:["A file-research agent (list and read files) answers questions about a folder","You can explain every message in its history","It stops cleanly on max steps and asks before a destructive tool"],
+ terms:["agent loop","ReAct","stop_reason","max iterations","tool runner","human-in-the-loop"],
+ code:{cap:"m07_l1_agent.py: the real loop",src:`messages = [{"role": "user", "content": question}]
+for step in range(10):                                  # safety brake
+    resp = client.messages.create(model=MODEL, max_tokens=1024,
+                                  tools=tools, messages=messages)
+    messages.append({"role": "assistant", "content": resp.content})
+    if resp.stop_reason != "tool_use":
+        break                                           # end_turn: done
+    results = []
+    for block in resp.content:
+        if block.type == "tool_use":
+            output = TOOLS[block.name](**block.input)   # YOUR code runs it
+            results.append({"type": "tool_result",
+                            "tool_use_id": block.id,
+                            "content": str(output)})
+    messages.append({"role": "user", "content": results})`},
+ on:[],
+ iq:{q:[["Novice","Write an agent loop."],["Beginner","How do you stop an agent from looping forever?"],["Advanced","When should a human approve an action?"],["Staff","How do you make a long-running agent resumable after a crash?"]],
+   crux:"Loop: call the model, run requested tools, append results, repeat until end_turn. Production adds a step budget, approvals for irreversible actions, and a saved transcript you can resume from."},
+ links:["effective","tooluse","stop"]},
+
+{id:"m08",part:"C",title:"Memory and context management",lv:3,time:"1 week",
+ why:"Long tasks overflow the context window and quality drops before you hit the limit. Learn to keep the window small, relevant, and cheap.",
+ builds:["m02","m07"],feeds:["m10","m14"],
+ lessons:[
+  ["Short-term memory","The message list. Trim it on purpose.","m08_l1_trim.py"],
+  ["Count before you send","Use token counting to stay inside a budget.","m08_l2_count_tokens.py"],
+  ["Compaction","Summarize old turns when the window fills.","m08_l3_compact.py"],
+  ["Context editing","Clear stale tool results the model no longer needs.","m08_l4_context_edit.py"],
+  ["Prompt caching","Cache a long, repeated prefix to cut cost and latency.","m08_l5_cache.py"],
+  ["Long-term memory","Save facts outside the window (file or database) and load them when needed.","m08_l6_long_term.py"],
+  ["Structured notes","The agent keeps a to-do or notes file it re-reads.","m08_l7_notes.py"],
+  ["Sub-agents for isolation","Do messy work in a separate context; return only the summary.","m08_l8_subagent.py"]
+ ],
+ done:["A chat agent runs 200 turns without overflowing and still recalls a fact from turn 3","You measured the cost difference with and without caching"],
+ terms:["compaction","context editing","prompt caching","long-term memory","note-taking","context rot"],
+ code:null,on:[],
+ iq:{q:[["Novice","How do you give an agent memory?"],["Beginner","Short-term vs long-term memory?"],["Advanced","What is prompt caching and when does it save money?"],["Staff","Design memory for an assistant used by 10,000 people: what’s stored, where, and how it stays private."]],
+   crux:"Context is a finite attention budget. Keep only high-signal tokens in the window, push durable facts to storage, and retrieve them just in time."},
+ links:["context","docs"]},
+
+{id:"m09",part:"D",title:"Embeddings and vector search",lv:3,time:"4–5 days",
+ why:"Embeddings turn meaning into numbers so you can search by idea instead of keyword. This is the engine under RAG.",
+ builds:["m01"],feeds:["m10"],
+ lessons:[
+  ["What an embedding is","Text becomes a list of numbers; similar meaning sits close together.","m09_l1_concept.py"],
+  ["Cosine similarity by hand","Five sentences, numpy, and a similarity table you can read.","m09_l2_cosine.py"],
+  ["Choosing an embedding model","Claude doesn’t make embeddings; Anthropic’s docs point to Voyage AI. Open local models also work.","m09_l3_embed.py"],
+  ["Document vs query embeddings","Many models embed chunks and questions differently. Use the right input type.","m09_l3_embed.py"],
+  ["Vector databases","Store vectors plus metadata in Chroma locally; know pgvector and managed options.","m09_l4_chroma.py"],
+  ["Indexes and filters","Approximate search (HNSW) at concept level; filter by metadata.","m09_l5_filters.py"]
+ ],
+ done:["Semantic search over 50 of your own notes finds the right note for 8 of 10 test questions"],
+ terms:["embedding","vector","cosine similarity","ANN","HNSW","vector database","metadata filter"],
+ code:null,on:[],
+ iq:{q:[["Novice","What is an embedding?"],["Beginner","Why cosine similarity?"],["Advanced","Exact vs approximate nearest-neighbor search?"],["Staff","Pick a vector store for 50M chunks with strict tenant isolation."]],
+   crux:"Embeddings map meaning to geometry; search is nearest neighbors. At scale the hard parts are index choice, filtering, freshness, and access control, not the math."},
+ links:["embed","chroma"]},
+
+{id:"m10",part:"D",title:"RAG pipeline, end to end",lv:3,time:"1–2 weeks",
+ why:"Retrieval-augmented generation lets the agent answer from your documents and cite them. Build it one stage per file, and look at each stage’s output.",
+ builds:["m05","m09"],feeds:["m11"],
+ lessons:[
+  ["Why RAG","Private or fresh knowledge, plus citations people can check.","notes/10_why_rag.md"],
+  ["Parse","PDF to text, keeping page numbers.","rag/01_parse.py"],
+  ["Chunk","Size, overlap, and splitting on headings instead of blindly.","rag/02_chunk.py"],
+  ["Embed and store","Vectors plus metadata (source, page).","rag/03_embed_store.py"],
+  ["Retrieve","Top-k search for a question; print what came back.","rag/04_retrieve.py"],
+  ["Grounded answer","Answer only from retrieved text, cite pages, say when it isn’t there.","rag/05_answer.py"]
+ ],
+ done:["10 questions about one PDF: every answer cites a page","A question outside the PDF gets ‘not in the document’"],
+ terms:["parsing","chunking","overlap","top-k","grounding","citation"],
+ code:null,on:[],
+ iq:{q:[["Novice","Explain RAG."],["Beginner","How do you choose chunk size?"],["Advanced","How do you stop a RAG system from making things up?"],["Staff","Design RAG over 2M internal documents with per-user permissions."]],
+   crux:"RAG = retrieve the right evidence, then generate only from it. Answer quality is capped by retrieval quality, so most of the work is parsing, chunking, and retrieval."},
+ links:["embed","effective"]},
+
+{id:"m11",part:"D",title:"Advanced RAG and agentic retrieval",lv:4,time:"1–2 weeks",
+ why:"Basic RAG fails quietly. Measure it first, then fix retrieval with hybrid search, reranking, and letting the agent decide what to look up.",
+ builds:["m10"],feeds:["m16"],
+ lessons:[
+  ["Eval set first","30 real questions with known answers. No changes without a score.","rag/eval_set.json"],
+  ["Hybrid search","Keyword (BM25) plus vectors, merged with reciprocal rank fusion.","rag/06_hybrid.py"],
+  ["Reranking","Re-score the top 50 with a reranker; keep the best 5.","rag/07_rerank.py"],
+  ["Contextual retrieval","Add a short context line to each chunk before embedding.","rag/08_contextual.py"],
+  ["Query rewriting","Turn vague questions into better search queries.","rag/09_rewrite.py"],
+  ["Agentic RAG","Search becomes a tool; the agent decides when and what to retrieve.","rag/10_agentic.py"],
+  ["RAG metrics","recall@k, MRR, faithfulness, answer relevance.","rag/11_metrics.py"]
+ ],
+ done:["A before/after table on your eval set","You can say which change helped and by how much"],
+ terms:["BM25","hybrid search","RRF","reranker","contextual retrieval","agentic RAG","recall@k","faithfulness"],
+ code:null,
+ on:[["One fixed retrieval step before every answer","Agentic, just-in-time retrieval where the agent chooses. Keep the fixed pipeline when you need predictable latency."]],
+ iq:{q:[["Novice","What is reranking?"],["Beginner","Hybrid vs pure vector search?"],["Advanced","Your RAG returns the wrong chunks. What do you try first?"],["Staff","How do you measure RAG quality with few labels?"]],
+   crux:"Fix retrieval before generation, and never without an eval set. Hybrid + rerank fixes most misses; agentic retrieval helps when one search can’t find everything."},
+ links:["ctxret","context","evals"]},
+
+{id:"m12",part:"E",title:"MCP: the Model Context Protocol",lv:4,time:"2 weeks",
+ why:"MCP is the open standard for plugging tools and data into any AI app. Build a server once and use it from your own agent and from other hosts.",
+ builds:["m06","m07"],feeds:["m14","m18"],
+ lessons:[
+  ["The problem MCP solves","N apps × M tools. Host, client, server.","notes/12_mcp_why.md"],
+  ["Primitives","Tools (actions), resources (data), prompts (templates).","notes/12_primitives.md"],
+  ["Build a server","MCP Python SDK v2, MCPServer, stateless Streamable HTTP.","mcp/server.py"],
+  ["Inspect it","Call your tools by hand with MCP Inspector.","mcp/README.md"],
+  ["Use it from a host","Connect Claude Code or VS Code to your server.","mcp/.vscode/mcp.json"],
+  ["Use it from your agent","A Python MCP client feeding tools into your Module 07 loop; or the MCP connector in the Messages API.","mcp/client_agent.py"],
+  ["The 2026-07-28 spec","No initialize handshake, no session ID; each request carries version and capabilities.","notes/12_stateless.md"],
+  ["Auth and security","OAuth for remote servers, least privilege, tool poisoning.","notes/12_security.md"]
+ ],
+ done:["Your server’s tool is called by your own agent and by another host with no server changes","You can explain what stateless means for load balancing"],
+ terms:["host","client","server","tools","resources","prompts","stdio","Streamable HTTP","stateless","OAuth"],
+ code:{cap:"mcp/server.py (MCP Python SDK v2, install: uv add \"mcp>=2,<3\")",src:`from mcp.server.mcpserver import MCPServer
+
+mcp = MCPServer("Calculator")
+
+@mcp.tool()
+def add(a: int, b: int) -> int:
+    """Add two numbers."""
+    return a + b
+
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http", stateless_http=True, json_response=True)`},
+ on:[["FastMCP class (mcp v1)","MCPServer in mcp v2; transport options moved to run()."],["initialize handshake + Mcp-Session-Id sessions","Stateless requests (spec 2026-07-28): any server instance can answer any request."],["HTTP+SSE transport","Streamable HTTP. SSE remains only for older clients."],["Roots, Sampling, Logging features","Deprecated in 2026-07-28 (not yet removed)."]],
+ iq:{q:[["Novice","What is MCP?"],["Beginner","MCP vs plain function calling?"],["Advanced","What changed in the 2026-07-28 spec, and why does it matter?"],["Staff","Run 500 internal MCP tools behind a load balancer with auth and audit."]],
+   crux:"Function calling is how one model asks for a tool; MCP is how any app discovers and calls tools from any server. Stateless MCP makes servers scale like ordinary HTTP services."},
+ links:["mcpspec","mcpchg","mcpblog","mcppy","mcpmig"]},
+
+{id:"m13",part:"F",title:"Workflow patterns",lv:4,time:"1 week",
+ why:"Most real systems are workflows with an agent in one or two spots. Learn Anthropic’s building blocks and pick the simplest one that works.",
+ builds:["m04","m07"],feeds:["m14","m20"],
+ lessons:[
+  ["The augmented LLM","Model + retrieval + tools + memory: the basic block.","f13/00_augmented.py"],
+  ["Prompt chaining","Fixed steps, with checks (gates) between them.","f13/01_chain.py"],
+  ["Routing","Classify first, then send to a specialized path or smaller model.","f13/02_route.py"],
+  ["Parallelization","Split into sections, or run the same task several times and vote.","f13/03_parallel.py"],
+  ["Orchestrator-workers","One model plans subtasks; workers do them.","f13/04_orchestrator.py"],
+  ["Evaluator-optimizer","One model drafts, another critiques, repeat.","f13/05_eval_opt.py"],
+  ["Autonomous agent","When steps can’t be known ahead of time.","f13/06_agent.py"],
+  ["Choosing","Start simple; add complexity only when a measurement shows it helps.","notes/13_choosing.md"]
+ ],
+ done:["The same support-ticket task built three ways (chain, router, agent)","A table of cost, latency, and quality on 20 tickets"],
+ terms:["workflow","prompt chaining","routing","parallelization","orchestrator-workers","evaluator-optimizer"],
+ code:null,on:[],
+ iq:{q:[["Novice","Name some agentic design patterns."],["Beginner","Workflow vs agent?"],["Advanced","When is an agent the wrong choice?"],["Staff","Given this business process, pick a pattern and defend its cost, latency, and reliability."]],
+   crux:"Workflows trade flexibility for predictability; agents trade predictability for flexibility. Pick the least autonomy that meets the goal, and prove it with numbers."},
+ links:["effective"]},
+
+{id:"m14",part:"F",title:"Multi-agent systems",lv:4,time:"1 week",
+ why:"Several agents can search in parallel and keep their contexts clean, but they burn tokens fast and fail in new ways. Learn when it pays off.",
+ builds:["m08","m13"],feeds:["m15","m20"],
+ lessons:[
+  ["Why multi-agent","Parallel breadth-first work, and keeping each context small.","notes/14_why.md"],
+  ["When not to","Tasks where every agent needs the same shared context fit poorly.","notes/14_when_not.md"],
+  ["Lead + sub-agents","Write clear delegation briefs: goal, output format, limits.","f14/01_lead_sub.py"],
+  ["Handoffs and shared state","Pass results, not whole transcripts.","f14/02_handoff.py"],
+  ["Budgets","Cap tokens, agents, and depth.","f14/03_budget.py"],
+  ["A2A protocol","Agent-to-agent across vendors: agent cards, tasks. MCP = agent↔tool; A2A = agent↔agent.","notes/14_a2a.md"],
+  ["Failure modes","Duplicate work, runaway spawning, conflicting answers.","notes/14_failures.md"]
+ ],
+ done:["A research agent with a lead and 3 parallel sub-agents under a token budget","Compared against a single agent on 10 questions"],
+ terms:["orchestrator","sub-agent","handoff","context isolation","token budget","A2A","agent card"],
+ code:null,
+ on:[["A2A v0.x in Google’s repo","A2A v1.0 (Mar 2026) under the Linux Foundation, github.com/a2aproject/A2A. IBM’s ACP merged into A2A (Aug 2025)."]],
+ iq:{q:[["Novice","When would you use more than one agent?"],["Beginner","How do agents share information?"],["Advanced","MCP vs A2A?"],["Staff","Design a multi-agent system with cost caps and failure isolation."]],
+   crux:"Multi-agent buys parallelism and clean contexts at a large token cost. Use it for wide, independent subtasks; keep tightly coupled work in one agent."},
+ links:["multi","a2a","a2agh"]},
+
+{id:"m15",part:"F",title:"Frameworks and SDKs, after you’ve built it raw",lv:4,time:"1 week",
+ why:"Frameworks save typing but hide details you’ll need when debugging. Use one only after you’ve built the same thing by hand.",
+ builds:["m07","m14"],feeds:["m20"],
+ lessons:[
+  ["Why raw first","Anthropic’s advice: start with the API; understand any framework’s code.","notes/15_why_raw.md"],
+  ["Claude Agent SDK","The same agent loop, tools, and context management that power Claude Code, as a Python or TypeScript library.","f15/01_agent_sdk.py"],
+  ["SDK features","Sub-agents, hooks, permissions, skills.","f15/02_hooks_permissions.py"],
+  ["Agent Skills","Packaged instructions and files the agent loads only when needed.","f15/03_skills/"],
+  ["Rebuild Module 07","Same agent in the SDK. List what you no longer write.","f15/04_rebuild.py"],
+  ["One graph framework","LangGraph for comparison: state graphs and checkpoints.","f15/05_langgraph.py"],
+  ["Hosted option","Claude Managed Agents: a hosted REST API, separate from the Agent SDK.","notes/15_managed.md"]
+ ],
+ done:["Same agent raw and with the SDK","Five things the SDK does for you, two it hides that you’d need when debugging"],
+ terms:["SDK","framework","harness","hooks","permissions","sub-agents","skills","checkpointing"],
+ code:{cap:"f15/01_agent_sdk.py (uv add claude-agent-sdk; check the quickstart for current options)",src:`import asyncio
+from claude_agent_sdk import query, ClaudeAgentOptions
+
+async def main():
+    async for message in query(
+        prompt="List the Python files here and summarize each in one line.",
+        options=ClaudeAgentOptions(allowed_tools=["Read", "Glob"]),
+    ):
+        print(message)
+
+asyncio.run(main())`},
+ on:[["Claude Code SDK (ClaudeCodeOptions)","Claude Agent SDK (ClaudeAgentOptions), package claude-agent-sdk."],["LangChain’s legacy AgentExecutor","LangGraph-based agents."]],
+ iq:{q:[["Novice","What is an agent framework?"],["Beginner","Framework or raw API: how do you decide?"],["Advanced","What does an agent harness do for you?"],["Staff","How do you avoid lock-in to one agent framework across an org?"]],
+   crux:"A harness runs the loop, tools, permissions, and context for you. Choose it for speed, but keep your own tool, eval, and tracing layers so you can switch."},
+ links:["sdk","sdkmig","effective","langgraph"]},
+
+{id:"m16",part:"G",title:"Evals",lv:4,time:"1 week",
+ why:"Without evals you’re shipping on vibes. An eval is a task, a grader, and an outcome, run every time you change something.",
+ builds:["m05","m11"],feeds:["m19","m20"],
+ lessons:[
+  ["What an eval is","Task + grader + outcome; read the full transcript, not just the answer.","evals/README.md"],
+  ["Golden set","Start with 20–50 real cases, including failures you’ve seen.","evals/cases.jsonl"],
+  ["Code graders","Exact match, schema checks, unit tests.","evals/grade_code.py"],
+  ["Model graders","LLM-as-judge with a clear rubric; check it against human labels.","evals/grade_llm.py"],
+  ["Human review","Where judgment matters; sample regularly.","evals/review.md"],
+  ["Capability vs regression","‘Can it do this yet?’ vs ‘Does it still work?’","evals/suites.py"],
+  ["Non-determinism","Run several trials; pass@k (works at least once) vs pass^k (works every time).","evals/trials.py"],
+  ["Evals in CI","Fail the build if the score drops.","evals/ci.yml"]
+ ],
+ done:["One command runs 30 cases, prints a score table, and fails if the score drops"],
+ terms:["eval","grader","rubric","LLM-as-judge","golden set","regression eval","pass@k","pass^k","transcript"],
+ code:null,on:[],
+ iq:{q:[["Novice","How do you know your agent works?"],["Beginner","What is LLM-as-judge?"],["Advanced","How do you check that your LLM judge is trustworthy?"],["Staff","Plan the eval strategy for upgrading the model under 12 production agents."]],
+   crux:"Evals turn quality into a number you can track. Mix code, model, and human graders; run several trials; gate releases on regressions."},
+ links:["evals"]},
+
+{id:"m17",part:"G",title:"Observability: traces, logs, metrics",lv:4,time:"4–5 days",
+ why:"When an agent fails at step 14 of 20, you need to see step 14. Tracing shows every model call and tool call as a tree.",
+ builds:["m07"],feeds:["m19"],
+ lessons:[
+  ["What to record","Each model call, tool call, tokens, latency, errors.","obs/what_to_log.md"],
+  ["Traces and spans","One trace per task; child spans for each step.","obs/01_spans.py"],
+  ["OpenTelemetry GenAI conventions","Standard gen_ai.* names and agent operations such as invoke_agent and execute_tool.","obs/02_otel.py"],
+  ["Dashboards","Cost per task, p95 latency, tool error rate.","obs/03_dashboard.md"],
+  ["Privacy","Record metadata by default; capture prompt content only deliberately, and redact it.","obs/04_privacy.md"],
+  ["Debug from transcripts","Find the exact step and input that broke.","obs/05_debug.md"]
+ ],
+ done:["Open one failed run and find the broken step and its input in under 2 minutes"],
+ terms:["trace","span","OpenTelemetry","semantic conventions","p95","time to first token"],
+ code:null,
+ on:[["print() debugging and vendor-specific field names","OpenTelemetry GenAI conventions, now in their own repo (Jun 2026) and still in Development status, so pin versions."]],
+ iq:{q:[["Novice","How do you debug an agent?"],["Beginner","What would you trace?"],["Advanced","How do you trace across an MCP server boundary?"],["Staff","Design observability for agents built by 3 teams on 2 model vendors."]],
+   crux:"An agent run is a tree of spans. Standard names (OTel GenAI) make it comparable across tools; privacy rules decide what content you keep."},
+ links:["otel"]},
+
+{id:"m18",part:"G",title:"Security and safety",lv:5,time:"1 week",
+ why:"An agent that reads untrusted text and can take actions is an attack surface. Prompt injection is still risk #1.",
+ builds:["m06","m12"],feeds:["m20"],
+ lessons:[
+  ["Prompt injection","Direct, and indirect through web pages, documents, emails, and tool results.","sec/01_injection_demo.py"],
+  ["The OWASP lists","LLM Top 10 2026 (Aug 2026) and Top 10 for Agentic Applications 2026: goal hijacking, tool misuse, privilege abuse, memory poisoning.","notes/18_owasp.md"],
+  ["Least privilege","Read-only by default; scoped credentials per tool.","sec/02_scopes.py"],
+  ["Approvals","A human confirms anything irreversible.","sec/03_approval.py"],
+  ["Sandboxing","Run generated code in isolation.","sec/04_sandbox.md"],
+  ["Secrets","Never in prompts; assume hidden context can be extracted.","sec/05_secrets.md"],
+  ["Red-team yourself","20 injection tests added to your eval set.","evals/injection_cases.jsonl"]
+ ],
+ done:["Your agent passes your own 20 injection tests","No tool can do more than its job needs"],
+ terms:["prompt injection","indirect injection","excessive agency","least privilege","sandbox","memory poisoning"],
+ code:null,
+ on:[["OWASP LLM Top 10 2025","2026 edition (Aug 2026). ‘System Prompt Leakage’ is now ‘Hidden Context Exposure’; read it alongside the Agentic Top 10."]],
+ iq:{q:[["Novice","What is prompt injection?"],["Beginner","Can you fully prevent it?"],["Advanced","How do you limit the damage if it succeeds?"],["Staff","Threat-model an agent that reads email and can send email."]],
+   crux:"You can’t filter injection away, so limit the blast radius: least privilege, approvals for irreversible actions, isolation, and tests that try to break you."},
+ links:["owasp","owaspA"]},
+
+{id:"m19",part:"G",title:"Cost, latency, reliability, deployment",lv:5,time:"1 week",
+ why:"A great agent that costs too much or times out never ships. Measure per-task cost and latency, then serve it behind a real endpoint.",
+ builds:["m16","m17"],feeds:["m20"],
+ lessons:[
+  ["Cost per task","Tokens × price, per step and per task.","ops/01_cost.py"],
+  ["Cheaper paths","Prompt caching, smaller models for easy steps, routing by difficulty.","ops/02_cheaper.py"],
+  ["Batch jobs","Message Batches for offline work that doesn’t need an instant answer.","ops/03_batch.py"],
+  ["Perceived speed","Streaming; parallel tool calls.","ops/04_latency.py"],
+  ["Reliability","Timeouts, retries, idempotent tools, fallbacks.","ops/05_reliability.py"],
+  ["Serve it","FastAPI endpoint, background jobs, Docker.","ops/app.py"],
+  ["Limits","Rate limits and quotas per user.","ops/06_limits.py"],
+  ["Rollouts","Version prompts and models; canary, then roll back if evals drop.","ops/07_rollout.md"]
+ ],
+ done:["Agent behind an HTTP endpoint with per-request cost logged","Timeouts set; a 50-request load test passes"],
+ terms:["cost per task","prompt caching","batching","model routing","idempotency","canary","SLO"],
+ code:null,on:[],
+ iq:{q:[["Novice","Why is my agent slow?"],["Beginner","How do you cut cost?"],["Advanced","How do you make tools safe to retry?"],["Staff","Set SLOs for an agentic system and design graceful degradation."]],
+   crux:"Measure per task, not per call. Cache, route easy steps to small models, batch offline work, and make every tool idempotent so retries are safe."},
+ links:["docs","fastapi"]},
+
+{id:"m20",part:"H",title:"Capstone project",lv:5,time:"3–4 weeks",
+ why:"One real project, built end to end, is worth more than ten tutorials, in interviews and on the job. Pick a real problem from your work.",
+ builds:["m13","m16","m18","m19"],feeds:["m21"],
+ lessons:[
+  ["Pick the problem","A real task with real users and a clear ‘done’.","capstone/PROBLEM.md"],
+  ["Design doc","Pattern choice, tools, data, risks, success metrics.","capstone/DESIGN.md"],
+  ["Build the core","Agent loop, at least 3 tools, one through your own MCP server.","capstone/src/"],
+  ["Add knowledge","RAG over real documents, with citations.","capstone/src/rag/"],
+  ["Make it trustworthy","Evals, tracing, injection tests, approvals.","capstone/evals/"],
+  ["Ship it","Endpoint, cost report, README with an architecture diagram.","capstone/README.md"]
+ ],
+ done:["A demo, a 60-second pitch, and three numbers: accuracy, cost per task, p95 latency"],
+ terms:["design doc","success metric","trade-off","architecture diagram"],
+ code:null,on:[],
+ iq:{q:[["Novice","Tell me about something you built."],["Beginner","What was hardest?"],["Advanced","What failed in production and how did you fix it?"],["Staff","What would change at 100× the traffic, and what would you build as a shared platform?"]],
+   crux:"Interviewers want decisions and evidence: why this pattern, what you measured, what broke, and what you’d change at scale."},
+ links:["effective","evals"]},
+
+{id:"m21",part:"H",title:"Interview mastery, Staff level",lv:5,time:"2–3 weeks, then ongoing",
+ why:"Staff interviews test judgment: trade-offs, failure modes, and how you’d set standards for a whole org. Practice out loud.",
+ builds:["m20"],feeds:[],
+ lessons:[
+  ["Concept drills","A 1-minute answer for every module’s core question on this map.","interview/drills.md"],
+  ["System design framework","Requirements → pattern → tools/MCP → memory/RAG → evals → safety → cost → observability → rollout.","interview/framework.md"],
+  ["Practice prompts","Design: a support agent, an incident-triage agent, enterprise RAG search, a coding agent.","interview/designs/"],
+  ["Trade-off talk","Workflow vs agent, single vs multi, framework vs raw, big vs small model.","interview/tradeoffs.md"],
+  ["Staff signals","Platform thinking, guardrails as a product, eval culture, cost governance.","interview/staff.md"],
+  ["Mock interviews","Timed, recorded, reviewed.","interview/mocks.md"]
+ ],
+ done:["You can whiteboard any of the four designs in 45 minutes, naming metrics and failure modes"],
+ terms:["system design","trade-off","SLO","guardrail","platform"],
+ code:null,on:[],
+ iq:{q:[["Novice","What is agentic AI?"],["Beginner","Explain a design you’d use for X."],["Advanced","Where would this design fail first?"],["Staff","How would you set standards for agent quality and safety across the company?"]],
+   crux:"Staff answers move from ‘how I’d build it’ to ‘how we decide, measure, and govern it’, with numbers and failure modes at every step."},
+ links:["academy","effective","evals"]}
+];
+
+const byId = Object.fromEntries(M.map(m=>[m.id,m]));
+const partOf = id => PARTS.find(p=>p.id===id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let done = {};
+try { done = JSON.parse(localStorage.getItem("aicm-done")||"{}") || {}; } catch(e){ done = {}; }
+function saveDone(){ try{ localStorage.setItem("aicm-done", JSON.stringify(done)); }catch(e){} }
+
+function dots(n){ let s='<span class="dots" aria-hidden="true">'; for(let i=1;i<=5;i++) s+=`<b class="${i<=n?'on':''}"></b>`; return s+'</span>'; }
+function modChip(id){ const m=byId[id]; const p=partOf(m.part); return `<button class="chip mod" style="--pc:var(${p.c})" data-go="${id}"><span class="n">${id.slice(1)}</span>${esc(m.title)}</button>`; }
+
+function renderNav(cur){
+  const nav=document.getElementById("nav");
+  let h=`<button class="navbtn" style="--pc:var(--accent)" data-go="overview" aria-current="${cur==='overview'}"><span class="num">◆</span>Overview and how to use</button>`;
+  PARTS.forEach(p=>{
+    h+=`<div class="partlbl" style="--pc:var(${p.c})">${p.id} · ${esc(p.name)}</div>`;
+    M.filter(m=>m.part===p.id).forEach(m=>{
+      h+=`<button class="navbtn ${done[m.id]?'done':''}" style="--pc:var(${p.c})" data-go="${m.id}" aria-current="${cur===m.id}"><span class="num">${m.id.slice(1)}</span><span>${esc(m.title)}</span><span class="tick" aria-label="${done[m.id]?'done':'not done'}"></span></button>`;
+    });
+  });
+  nav.innerHTML=h;
+  const n=Object.values(done).filter(Boolean).length;
+  document.getElementById("progtxt").textContent=`${n} of ${M.length} done`;
+  document.getElementById("progbar").style.width=(n/M.length*100)+"%";
+}
+
+function renderOverview(){
+  const stage=(h,s,ids)=>`<div class="stage"><div class="sh">${h}</div><div class="ss">${s}</div><div class="chips">${ids.map(modChip).join("")}</div></div>`;
+  return `<div class="wrap" style="--pc:var(--accent)">
+  <div class="eyebrow">Course map</div>
+  <h2 class="title">From your first line of Python to Staff-level agent design</h2>
+  <p class="lead">22 modules, in order. Each lesson is one small file you run and read the output of before moving on. Click any module on the left for its lessons, labs, exit check, interview questions, and official sources.</p>
+  <h3>How to use this map</h3>
+  <div class="rules">
+    <div class="rule"><b>One module at a time</b>Don’t open the next module until you pass this one’s “Done when” check.</div>
+    <div class="rule"><b>Run, see output, next</b>Every lesson is a runnable file. Type it, run it, read the output, then change one thing.</div>
+    <div class="rule"><b>Build raw first</b>Write each piece with the plain API before touching a framework (Module 15).</div>
+    <div class="rule"><b>Old vs now</b>Red <span class="tag old">OLD</span> tags mark practices you’ll still see online, with what replaced them.</div>
+  </div>
+  <h3>The eight parts</h3>
+  <div class="parts">${PARTS.map(p=>{const ms=M.filter(m=>m.part===p.id);return `<button class="part" style="--pc:var(${p.c})" data-go="${ms[0].id}"><div class="pl">Part ${p.id} · ${ms.map(m=>m.id.slice(1)).join(", ")}</div><div class="pn">${esc(p.name)}</div><div class="pd">${esc(p.adds)}</div></button>`}).join("")}</div>
+  <h3>One request, end to end</h3>
+  <p class="note" style="margin-top:-4px">Where each module shows up when a finished agent handles a single request. Click a chip to jump there.</p>
+  <div class="flow">
+    ${stage("1 · Request in","Untrusted input arrives",["m18"])}
+    ${stage("2 · The loop","Model thinks with the right context",["m03","m04","m07","m08"])}
+    ${stage("3 · Reaches out","Tools, servers, documents, helpers",["m06","m12","m10","m14"])}
+    ${stage("4 · Answer out","Typed, checked, approved",["m05","m13"])}
+    ${stage("5 · Watched","Measured and improved",["m16","m17","m19"])}
+  </div>
+  <h3>Legend</h3>
+  <div class="legend">
+    ${[1,2,3,4,5].map(n=>`<span class="lvl" style="--pc:var(--accent)">${dots(n)} ${LV[n]}</span>`).join("")}
+    <span><span class="tag old">OLD</span>outdated practice</span><span><span class="tag now">NOW</span>what replaced it</span>
+  </div>
+  <p class="note" style="margin-top:18px">Pace: roughly 7–8 months at about an hour a day; the time on each module is a rough guide. Versions and facts were checked on 14 Nov 2026 against Anthropic, MCP, Python, OWASP, OpenTelemetry, and A2A sources linked in each module.</p>
+  <div class="foot"><span></span><button class="btn primary" style="--pc:var(--pA)" data-go="m00">Start Module 00 →</button></div>
+  </div>`;
+}
+
+function renderModule(m){
+  const p=partOf(m.part), i=M.indexOf(m), prev=M[i-1], next=M[i+1];
+  const conn = `<div class="connect"><span>Builds on</span>${m.builds.length?`<span class="chips">${m.builds.map(modChip).join("")}</span>`:"<span>nothing, start here</span>"}<span>Unlocks</span>${m.feeds.length?`<span class="chips">${m.feeds.map(modChip).join("")}</span>`:"<span>the job</span>"}</div>`;
+  const lessons = `<ol class="lessons">${m.lessons.map(l=>`<li><span class="lt">${esc(l[0])}</span><span class="ld">${esc(l[1])}</span><span class="lab">${esc(l[2])}</span></li>`).join("")}</ol>`;
+  const code = m.code?`<h3>Code peek</h3><div class="codebox"><div class="cap"><span>${esc(m.code.cap)}</span><button class="copy" data-copy="${m.id}">Copy</button></div><pre><code>${esc(m.code.src)}</code></pre></div>`:"";
+  const on = m.on.length?`<h3>Old vs now</h3><table class="on"><tbody>${m.on.map(r=>`<tr><td><span class="tag old">OLD</span><span class="oldtxt">${esc(r[0])}</span></td><td><span class="tag now">NOW</span>${esc(r[1])}</td></tr>`).join("")}</tbody></table>`:"";
+  const iq = `<h3>Interview: one question, asked four ways</h3><div class="iq">${m.iq.q.map(r=>`<div class="row"><span class="who">${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("")}</div><div class="crux"><b>The crux.</b> ${esc(m.iq.crux)}</div>`;
+  const src = `<h3>Official sources</h3><ul class="src">${m.links.map(k=>`<li><a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a></li>`).join("")}</ul>`;
+  return `<div class="wrap" style="--pc:var(${p.c})">
+  <div class="eyebrow">Part ${p.id} · ${esc(p.name)}</div>
+  <h2 class="title"><span style="font-family:var(--font-mono);font-size:.6em;color:var(--pc);vertical-align:.25em;margin-right:10px">${m.id.slice(1)}</span>${esc(m.title)}</h2>
+  <div class="meta"><span class="lvl">${dots(m.lv)} ${LV[m.lv]}</span><span>≈ ${esc(m.time)}</span><span>${m.lessons.length} lessons</span></div>
+  <p class="lead">${esc(m.why)}</p>
+  ${conn}
+  <h3>Lessons and lab files</h3>${lessons}
+  <div class="grid2" style="margin-top:22px">
+    <div class="card"><h4>Done when</h4><ul class="check">${m.done.map(d=>`<li><span>${esc(d)}</span></li>`).join("")}</ul></div>
+    <div class="card"><h4>Terms you must be able to explain</h4><div class="chips">${m.terms.map(t=>`<span class="chip term">${esc(t)}</span>`).join("")}</div></div>
+  </div>
+  ${code}${on}${iq}${src}
+  <div class="foot">
+    ${prev?`<button class="btn" data-go="${prev.id}">← ${prev.id.slice(1)} ${esc(prev.title)}</button>`:`<button class="btn" data-go="overview">← Overview</button>`}
+    <label class="mark"><input type="checkbox" id="mark-${m.id}" data-mark="${m.id}" ${done[m.id]?"checked":""}> Mark module ${m.id.slice(1)} done</label>
+    ${next?`<button class="btn primary" data-go="${next.id}">${next.id.slice(1)} ${esc(next.title)} →</button>`:""}
+  </div></div>`;
+}
+
+function show(id){
+  if(!byId[id]) id="overview";
+  renderNav(id);
+  const pane=document.getElementById("pane");
+  pane.innerHTML = id==="overview" ? renderOverview() : renderModule(byId[id]);
+  pane.scrollTop=0;
+  const cur=document.querySelector('.navbtn[aria-current="true"]');
+  if(cur && cur.scrollIntoView) cur.scrollIntoView({block:"nearest"});
+}
+function go(id){ if(location.hash.slice(1)===id){ show(id); } else { location.hash=id; } }
+
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]"); if(g){ e.preventDefault(); go(g.dataset.go); return; }
+  const c=e.target.closest("[data-copy]");
+  if(c){ const m=byId[c.dataset.copy]; try{ navigator.clipboard.writeText(m.code.src).then(()=>{c.textContent="Copied";setTimeout(()=>c.textContent="Copy",1500)},()=>{c.textContent="Select and copy";}); }catch(err){ c.textContent="Select and copy"; } }
+});
+document.addEventListener("change",e=>{
+  const t=e.target.closest("[data-mark]"); if(!t) return;
+  done[t.dataset.mark]=t.checked; saveDone(); renderNav(t.dataset.mark);
+});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)||"overview"));
+show(location.hash.slice(1)||"overview");
+</script>
+</body>
+</html>

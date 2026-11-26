@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI Course Map- November 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: fixed header with progress, left module navigator, right reading pane. Parts are color-coded A–H. */
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#1b1f2e; --muted:#5d6478; --line:#e2e5ee; --accent:#3b5bdb;
+  --code-bg:#14182a; --code-ink:#e6e9f5;
+  --old:#b42318; --old-bg:#fdecea; --now:#1f6f43; --now-bg:#e6f4ec;
+  --p0:#4a5470; --p1:#3b6fd4; --p2:#0e8f8a; --p3:#b7790c; --p4:#7b4fd0; --p5:#2e8b4f; --p6:#c0407e; --p7:#d0502a; --p8:#1f86a8; --p9:#8a6a2b;
+  --font-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1220; --surface:#171b2e; --ink:#e8eaf4; --muted:#a3a9c0; --line:#2a3049; --accent:#8ea2ff;
+    --code-bg:#0a0d18; --code-ink:#e6e9f5;
+    --old:#ff8a7a; --old-bg:#3a1a19; --now:#7fd6a2; --now-bg:#15301f;
+    --p0:#a8b1d0; --p1:#7ea4ff; --p2:#4fd1c5; --p3:#f0b445; --p4:#b597ff; --p5:#6fd38f; --p6:#f08cbc; --p7:#ff9a6b; --p8:#63c7e8; --p9:#d9b46a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1220; --surface:#171b2e; --ink:#e8eaf4; --muted:#a3a9c0; --line:#2a3049; --accent:#8ea2ff;
+  --code-bg:#0a0d18; --code-ink:#e6e9f5;
+  --old:#ff8a7a; --old-bg:#3a1a19; --now:#7fd6a2; --now-bg:#15301f;
+  --p0:#a8b1d0; --p1:#7ea4ff; --p2:#4fd1c5; --p3:#f0b445; --p4:#b597ff; --p5:#6fd38f; --p6:#f08cbc; --p7:#ff9a6b; --p8:#63c7e8; --p9:#d9b46a;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;display:flex;flex-direction:column}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+header.top h1{font-family:var(--font-display);font-size:22px;line-height:1.2;margin:0;letter-spacing:-0.01em;text-wrap:balance}
+header.top .sub{color:var(--muted);font-size:13px}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.prog .bar{width:160px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.app{flex:1;min-height:0;display:grid;grid-template-columns:310px 1fr}
+nav.side{border-right:1px solid var(--line);overflow-y:auto;background:var(--surface);padding:12px 10px 40px}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.35}
+.navbtn:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.navbtn[aria-current="true"]{background:color-mix(in srgb,var(--pc) 16%,transparent);font-weight:600}
+.navbtn .num{font-family:var(--font-mono);font-size:12px;color:var(--pc);min-width:26px}
+.navbtn .tick{margin-left:auto;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.navbtn.done .tick{background:var(--pc);border-color:var(--pc)}
+.partlbl{display:flex;align-items:center;gap:8px;margin:16px 10px 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--pc)}
+.partlbl::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--pc)}
+main.pane{overflow-y:auto;padding:28px clamp(16px,4vw,48px) 80px}
+.wrap{max-width:900px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--pc);letter-spacing:.03em;text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--pc)}
+h2.title{font-family:var(--font-display);font-size:34px;line-height:1.15;margin:6px 0 10px;letter-spacing:-0.015em;text-wrap:balance}
+h3{font-family:var(--font-display);font-size:20px;margin:30px 0 12px;text-wrap:balance}
+.lead{font-size:17px;max-width:65ch;margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:8px}
+.lvl{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-weight:500;color:var(--ink)}
+.dots{display:inline-flex;gap:3px}
+.dots b{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots b.on{background:var(--pc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.chip.mod{border-color:color-mix(in srgb,var(--pc) 45%,var(--line));color:var(--ink)}
+.chip.mod .n{font-family:var(--font-mono);font-size:11px;color:var(--pc)}
+.chip.term{cursor:default;font-family:var(--font-mono);font-size:12px}
+.connect{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;color:var(--muted);padding:12px 14px;border:1px dashed var(--line);border-radius:10px}
+ol.lessons{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:l}
+ol.lessons li{counter-increment:l;display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:0}
+ol.lessons li::before{content:counter(l);font-family:var(--font-mono);font-weight:500;color:var(--pc);font-size:15px;grid-row:span 3}
+.lt{font-weight:600}
+.ld{color:var(--muted);font-size:15px}
+.lab{justify-self:start;font-family:var(--font-mono);font-size:12px;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--pc) 12%,transparent);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{margin:0 0 10px;font-size:15px}
+ul.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.check li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:15px}
+ul.check li::before{content:"";width:14px;height:14px;margin-top:4px;border:2px solid var(--pc);border-radius:4px}
+.codebox{position:relative;margin-top:8px}
+.codebox pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.55}
+.codebox .cap{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:6px}
+.copy{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 10px;font-size:12px;cursor:pointer}
+table.on{width:100%;border-collapse:separate;border-spacing:0 8px}
+table.on td{vertical-align:top;padding:10px 12px;font-size:15px;background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+table.on td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px;width:46%}
+table.on td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.05em;padding:1px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.tag.old{background:var(--old-bg);color:var(--old)}
+.tag.now{background:var(--now-bg);color:var(--now)}
+.oldtxt{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--old) 60%,transparent)}
+.iq{display:grid;gap:8px}
+.iq .row{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:15px}
+.iq .row .who{font-size:12px;font-weight:600;color:var(--pc);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.crux{margin-top:10px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--pc) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--pc) 35%,var(--line))}
+.crux b{color:var(--pc)}
+ul.src{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px}
+.btn.primary{background:var(--pc);border-color:var(--pc);color:#fff}
+label.mark{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+/* overview */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.rule{padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:15px}
+.rule b{display:block;font-family:var(--font-display);font-size:16px;margin-bottom:4px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.part{text-align:left;border:1px solid var(--line);border-top:5px solid var(--pc);background:var(--surface);border-radius:12px;padding:12px 14px;cursor:pointer}
+.part .pl{font-family:var(--font-mono);font-size:12px;color:var(--pc)}
+.part .pn{font-family:var(--font-display);font-size:17px;font-weight:600;margin:2px 0 4px}
+.part .pd{font-size:14px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative}
+.stage .sh{font-family:var(--font-display);font-weight:600;font-size:15px}
+.stage .ss{font-size:13px;color:var(--muted)}
+.stage:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;background:var(--bg);line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--muted);align-items:center}
+.note{font-size:14px;color:var(--muted)}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  nav.side{max-height:38vh;border-right:0;border-bottom:1px solid var(--line)}
+  .grid2{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .stage:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}
+  .iq .row{grid-template-columns:1fr}
+  .prog{margin-left:0}
+  h2.title{font-size:28px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* v2: concept section */
+.adds{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--pc) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--pc) 30%,var(--line));margin:14px 0 6px;font-size:15px}
+.adds b{color:var(--pc);white-space:nowrap}
+.concept{margin-top:22px;border:1px solid var(--line);border-top:5px solid var(--pc);border-radius:14px;background:var(--surface);padding:20px 22px;display:grid;gap:16px}
+.concept .ch{font-family:var(--font-display);font-size:22px;margin:0}
+.one{font-size:18px;line-height:1.55;font-weight:500;max-width:70ch}
+.analogy{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--pc) 7%,transparent);font-size:15px}
+.analogy .k{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--pc);padding-top:2px}
+.flowstrip{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
+.flowstrip .fs{padding:6px 12px;border-radius:8px;background:color-mix(in srgb,var(--pc) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--pc) 35%,var(--line));font-size:14px;font-weight:500}
+.flowstrip .ar{color:var(--pc);font-size:16px;padding:0 2px}
+ol.how{margin:0;padding:0;list-style:none;counter-reset:h;display:grid;gap:8px}
+ol.how li{counter-increment:h;display:grid;grid-template-columns:28px 1fr;gap:8px;font-size:15px}
+ol.how li::before{content:counter(h);width:24px;height:24px;border-radius:50%;background:var(--pc);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;margin-top:1px}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wl div{padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-size:15px}
+.wl .k{display:block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.wl .why .k{color:var(--now)}
+.wl .lim .k{color:var(--old)}
+ul.mist{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.mk{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stack{display:grid;gap:6px}
+.layer{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-left:6px solid var(--pc);background:var(--surface);border-radius:0;padding:10px 14px;cursor:pointer;font-size:15px}
+.layer .ln{font-family:var(--font-display);font-weight:600}
+.layer .lc{font-family:var(--font-mono);font-size:12px;color:var(--pc)}
+.layer .lp{font-size:12px;color:var(--muted);display:block}
+@media (max-width:860px){.wl{grid-template-columns:1fr}.layer{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Agentic AI Engineering, concept by concept</h1>
+    <div class="sub">41 modules · 10 pillars from LLM basics to architect · checked against official sources on 15 Nov 2026</div>
+  </div>
+  <div class="prog" aria-live="polite"><span id="progtxt">0 of 41 done</span><span class="bar"><i id="progbar"></i></span></div>
+</header>
+<div class="app">
+  <nav class="side" id="nav" aria-label="Modules"></nav>
+  <main class="pane" id="pane" tabindex="-1"></main>
+</div>
+<script>
+const PARTS = [
+  {id:"0", name:"Start here", c:"--p0", adds:"A working setup, enough Python, and one picture of what an agent is.", layer:"Your workbench"},
+  {id:"1", name:"LLM foundations", c:"--p1", adds:"Understand the brain: how text becomes tokens, how a model predicts, how it was trained, and how you adapt it.", layer:"The brain"},
+  {id:"2", name:"Prompting & context", c:"--p2", adds:"Talk to the brain well: clear instructions, the right context, and reliable structured answers.", layer:"Instructions"},
+  {id:"3", name:"RAG", c:"--p3", adds:"Give the brain your knowledge: search your documents and answer with citations.", layer:"Knowledge"},
+  {id:"4", name:"Agents", c:"--p4", adds:"Give the brain hands and a loop: tools, planning, memory, patterns, teams of agents.", layer:"Hands + loop"},
+  {id:"5", name:"Agentic AI engineering", c:"--p5", adds:"Plumbing at scale: MCP, A2A, SDKs, durable long-running agents, an agent platform.", layer:"Plumbing"},
+  {id:"6", name:"Evals", c:"--p6", adds:"Measure it: turn ‘seems good’ into numbers you can track and gate releases on.", layer:"Measurement"},
+  {id:"7", name:"Guardrails & safety", c:"--p7", adds:"Brakes and locks: guardrails, injection defense, permissions, governance.", layer:"Brakes"},
+  {id:"8", name:"Production", c:"--p8", adds:"Run it for real: tracing, cost, latency, reliability, deployment.", layer:"Operations"},
+  {id:"9", name:"Architect & mastery", c:"--p9", adds:"Judgment: design whole systems with numbers, ship a capstone, explain it at Staff level.", layer:"Judgment"}
+];
+const LV = {1:"Novice",2:"Beginner",3:"Intermediate",4:"Advanced",5:"Staff"};
+const L = {
+  effective:["Building effective agents (Anthropic Engineering)","https://www.anthropic.com/engineering/building-effective-agents"],
+  context:["Effective context engineering for AI agents (Anthropic Engineering)","https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"],
+  toolsfor:["Writing tools for agents (Anthropic Engineering)","https://www.anthropic.com/engineering/writing-tools-for-agents"],
+  multi:["How we built our multi-agent research system (Anthropic Engineering)","https://www.anthropic.com/engineering/multi-agent-research-system"],
+  evals:["Demystifying evals for AI agents (Anthropic Engineering)","https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"],
+  start:["Get started: first API call (Claude Platform Docs)","https://platform.claude.com/docs/en/get-started"],
+  intro:["Intro to Claude and choosing a model (Claude Platform Docs)","https://platform.claude.com/docs/en/intro-to-claude"],
+  apiov:["API overview (Claude Platform Docs)","https://platform.claude.com/docs/en/api/overview"],
+  docs:["Claude Platform Docs home","https://platform.claude.com/docs"],
+  thinking:["Thinking: adaptive thinking and effort (Claude Platform Docs)","https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking"],
+  extthink:["Extended thinking, manual budget mode (Claude Platform Docs)","https://platform.claude.com/docs/en/build-with-claude/extended-thinking"],
+  caching:["Prompt caching (Claude Platform Docs)","https://platform.claude.com/docs/en/build-with-claude/prompt-caching"],
+  prompt:["Prompt engineering overview (Claude Docs)","https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"],
+  so:["Structured outputs (Claude Platform Docs)","https://platform.claude.com/docs/en/build-with-claude/structured-outputs"],
+  strict:["Strict tool use (Claude Platform Docs)","https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"],
+  tooluse:["Tool use with Claude (Claude Platform Docs)","https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"],
+  stop:["Handling stop reasons (Claude Platform Docs)","https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"],
+  computer:["Computer use tool (Claude Platform Docs)","https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"],
+  browser:["Browser use tool (Claude Platform Docs)","https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool"],
+  embed:["Embeddings (Claude Platform Docs, points to Voyage AI)","https://platform.claude.com/docs/en/build-with-claude/embeddings"],
+  ctxret:["Introducing Contextual Retrieval (Anthropic)","https://www.anthropic.com/news/contextual-retrieval"],
+  chroma:["Chroma vector database (GitHub)","https://github.com/chroma-core/chroma"],
+  graphrag:["GraphRAG (Microsoft, GitHub)","https://github.com/microsoft/graphrag"],
+  mcpspec:["MCP specification 2026-07-28","https://modelcontextprotocol.io/specification/2026-07-28"],
+  mcpchg:["MCP 2026-07-28 changelog","https://modelcontextprotocol.io/specification/2026-07-28/changelog"],
+  mcpblog:["MCP 2026-07-28 release post (MCP blog)","https://blog.modelcontextprotocol.io/posts/2026-07-28/"],
+  mcppy:["MCP Python SDK v2 docs","https://py.sdk.modelcontextprotocol.io/v2/"],
+  mcpmig:["MCP Python SDK v1 → v2 migration guide","https://py.sdk.modelcontextprotocol.io/v2/migration/"],
+  a2a:["A2A protocol specification (Linux Foundation)","https://a2a-protocol.org/latest/specification/"],
+  a2agh:["A2A on GitHub (a2aproject)","https://github.com/a2aproject/A2A"],
+  sdk:["Claude Agent SDK overview (Claude Platform Docs)","https://platform.claude.com/docs/en/agent-sdk/overview"],
+  sdkmig:["Claude Code SDK → Agent SDK migration guide","https://platform.claude.com/docs/en/agent-sdk/migration-guide"],
+  langgraph:["LangGraph (GitHub)","https://github.com/langchain-ai/langgraph"],
+  temporal:["Temporal: durable execution (docs)","https://docs.temporal.io"],
+  otel:["OpenTelemetry GenAI semantic conventions (GitHub)","https://github.com/open-telemetry/semantic-conventions-genai"],
+  owaspA:["OWASP Top 10 for Agentic Applications 2026","https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"],
+  owasp:["OWASP GenAI Security Project (LLM Top 10 2026)","https://genai.owasp.org"],
+  jailbreak:["Mitigate jailbreaks and prompt injections (Claude Platform Docs)","https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"],
+  halluc:["Reduce hallucinations (Claude Platform Docs)","https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"],
+  nist:["NIST AI Risk Management Framework","https://www.nist.gov/itl/ai-risk-management-framework"],
+  euai:["EU AI Act (European Commission)","https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"],
+  attention:["Attention Is All You Need (Vaswani et al., 2017)","https://arxiv.org/abs/1706.03762"],
+  instructgpt:["Training language models to follow instructions with human feedback (InstructGPT, 2022)","https://arxiv.org/abs/2203.02155"],
+  cai:["Constitutional AI: Harmlessness from AI Feedback (Anthropic, 2022)","https://arxiv.org/abs/2212.08073"],
+  lora:["LoRA: Low-Rank Adaptation of Large Language Models (2021)","https://arxiv.org/abs/2106.09685"],
+  hfcourse:["Hugging Face LLM Course (free)","https://huggingface.co/learn/llm-course"],
+  hfmodels:["Hugging Face model hub (open-weight models)","https://huggingface.co/models"],
+  vllm:["vLLM: high-throughput LLM serving (GitHub)","https://github.com/vllm-project/vllm"],
+  py:["The Python Tutorial (python.org)","https://docs.python.org/3/tutorial/"],
+  py315:["What's new in Python 3.15 (python.org)","https://docs.python.org/3.15/whatsnew/3.15.html"],
+  uv:["uv: Python package and project manager (Astral)","https://docs.astral.sh/uv/"],
+  pyd:["Pydantic documentation","https://docs.pydantic.dev/latest/"],
+  fastapi:["FastAPI documentation","https://fastapi.tiangolo.com"],
+  academy:["Anthropic Academy (free courses)","https://anthropic.skilljar.com"]
+};
+const M = [];
+
+M.push(
+{id:"m00",part:"0",title:"Setup and the mental model",lv:1,time:"2–3 days",
+ adds:"A clean workspace and the one picture every later module hangs on: an LLM using tools in a loop.",
+ concept:{
+  one:"An agent is a language model that decides what to do next, uses tools to act, looks at the result, and repeats until the job is done.",
+  analogy:"A new employee with a phone and a to-do list. They read the request, call the right person (tool), listen to the answer, and decide the next call. They never leave their desk; others do the physical work and report back.",
+  flow:["Request","Think","Pick a tool","Your code runs it","Observe result","Repeat or answer"],
+  how:["The model only produces text. When it wants something done, it writes a structured request naming a tool and its inputs.","Your program reads that request, runs the real function (search, database, API), and sends the result back as text.","The model reads the result and decides again: another tool, or a final answer.","A loop around this, plus a step limit, is an agent. A fixed sequence of calls that you decide in code is a workflow."],
+  why:"Every topic in this course is one of four things: making the brain better (LLM, prompts), giving it knowledge (RAG), giving it hands (tools, MCP), or making the whole thing measurable and safe (evals, guardrails, production).",
+  limits:"Agents cost more, are slower, and are less predictable than a fixed workflow. If you can draw the whole decision tree, code the tree.",
+  mistakes:["Believing the model runs tools itself. It never does.","Reaching for an agent when one prompt or a fixed chain would do.","Committing an API key to Git."]},
+ builds:[],feeds:["m01","m17"],
+ lessons:[
+  ["Install your tools","VS Code, Git, and uv (manages Python and packages). One repo for the whole course.","README.md"],
+  ["Project skeleton","uv init, a .env for secrets, .env.example committed, .gitignore so keys never reach Git.",".env.example"],
+  ["Get an API key","Claude Console account, key stored as ANTHROPIC_API_KEY. You first use it in Module 08.",".env"],
+  ["The loop with a fake brain","No AI yet: a plain if/else brain asks for tools, your code runs them.","m00_agent_loop_no_ai.py"]
+ ],
+ done:["You can draw think → act → observe → repeat from memory","You can say who runs a tool (your code, never the model)","Your repo ignores .env and commits .env.example"],
+ terms:["agent","workflow","tool","loop","stop condition","environment variable"],
+ code:{cap:"The whole idea in 9 lines (fake brain, no AI)",src:`messages = [{"role": "user", "content": question}]
+for step in range(5):                                    # safety brake
+    decision = brain(messages)                           # THINK
+    if decision["stop_reason"] == "end_turn":
+        break                                            # done
+    result = TOOLS[decision["tool"]](**decision["input"])  # ACT (your code)
+    messages.append({"role": "assistant", "content": decision})
+    messages.append({"role": "tool_result", "content": result})  # OBSERVE`},
+ on:[["pip + venv + requirements.txt as the default setup","uv + pyproject.toml + uv.lock. pip still works; uv is the faster modern default."]],
+ iq:{q:[["Novice","What is an AI agent?"],["Beginner","How is an agent different from a chatbot?"],["Advanced","When would you not use an agent?"],["Staff","How do you decide between a fixed workflow and an autonomous agent for a business process?"]],
+   crux:"An agent is an LLM using tools in a loop, choosing its own next step. Use one only when the steps can’t be known in advance; if you can draw the decision tree, build the tree as code."},
+ links:["effective","uv","start"]},
+
+{id:"m01",part:"0",title:"Python, just enough for agents",lv:1,time:"2–3 weeks",
+ adds:"The language every later lab is written in: lists of dicts, functions, JSON, errors, typed models, async.",
+ concept:{
+  one:"Agent code is mostly moving structured data (lists and dictionaries) between a model and functions, so that slice of Python is what you master first.",
+  analogy:"Learning just enough of a language to work in a kitchen: you need the words for ingredients, quantities and steps, not poetry.",
+  flow:["Values","Lists & dicts","Functions","JSON","Errors","Typed models","Async"],
+  how:["A conversation is a list of dictionaries: [{\"role\": \"user\", \"content\": \"...\"}].","A tool is a normal function. TOOLS[name](**args) turns a dictionary of inputs into function arguments.","JSON is how data crosses the wire; json.loads and json.dumps convert it.","Pydantic models describe the exact shape of data and reject bad data at the door.","async/await lets slow network calls run without freezing the program."],
+  why:"Most beginner agent bugs are Python bugs: wrong dict key, unhandled exception, blocking call. Fluency here makes every later module faster.",
+  limits:"You don’t need classes-heavy design, decorators theory, or metaprogramming to start. Learn them when a lab needs them.",
+  mistakes:["Letting one bad record crash the whole run.","Printing nothing; always print intermediate values while learning.","Starting new projects on Python 3.10, which is now end-of-life."]},
+ builds:["m00"],feeds:["m08"],
+ lessons:[
+  ["Values, loops, f-strings","Print everything you create.","m01_l1_basics.py"],
+  ["Lists and dicts","Build and read a messages list by hand.","m01_l2_lists_dicts.py"],
+  ["Functions and **kwargs","Call a function from a dict of arguments.","m01_l3_functions.py"],
+  ["JSON and files","Load, change and save JSON with pathlib.","m01_l4_json_files.py"],
+  ["Errors","try/except; return an error message instead of crashing.","m01_l5_errors.py"],
+  ["Pydantic models","Validate records; see the error on bad data.","m01_l6_pydantic.py"],
+  ["HTTP and async","Call a web API with httpx; await two calls at once.","m01_l7_async_http.py"]
+ ],
+ done:["From a blank file: load JSON tasks, validate with Pydantic, run a function per task","A bad record prints a clear error and the script keeps going"],
+ terms:["list","dict","**kwargs","JSON","exception","type hint","Pydantic model","async/await"],
+ code:null,
+ on:[["Python 3.10 for new projects","3.10 reached end of life in Oct 2026. Start on 3.13 or 3.14 (most libraries ready); 3.15 shipped 9 Oct 2026."]],
+ iq:{q:[["Novice","Why use Pydantic?"],["Beginner","What does **kwargs do?"],["Advanced","When would you make agent code async?"],["Staff","How do you keep a Python agent codebase typed and testable with five teams adding tools?"]],
+   crux:"Agents pass structured data between a model and code. Typed models catch bad data at the boundary; async keeps slow I/O from blocking."},
+ links:["py","pyd","uv","py315"]},
+
+{id:"m02",part:"1",title:"Tokens and embeddings",lv:1,time:"3–4 days",
+ adds:"You know what the model actually reads: numbers, not words. Cost, limits and similarity all start here.",
+ concept:{
+  one:"A model never sees text. A tokenizer cuts text into pieces called tokens, each token becomes an ID, and each ID is looked up as a vector of numbers called an embedding.",
+  analogy:"Like a postal system: the address (text) is converted into a ZIP code (token ID), and every ZIP code has GPS coordinates (embedding) so the system knows which places are near each other.",
+  flow:["Text","Tokenizer","Token IDs","Embedding lookup","Vectors","Into the model"],
+  how:["Tokenization splits text into common chunks (often sub-words). ‘unbelievable’ might be 3 tokens; a rare name might be many.","Each token has an integer ID from a fixed vocabulary.","Each ID maps to a learned vector, its embedding, with hundreds or thousands of numbers.","Tokens with related meaning end up with vectors that point in similar directions.","Position information is added so the model knows word order."],
+  why:"Price, speed, context limits and rate limits are all counted in tokens. Embeddings are also the basis of semantic search and RAG (Part 3).",
+  limits:"Token counts are model-specific; never assume 1 word = 1 token. A model’s internal embeddings are not the same as a separate embedding model you call for search.",
+  mistakes:["Estimating cost by word count.","Assuming every language costs the same tokens per sentence.","Mixing up the LLM’s internal embeddings with a retrieval embedding model."]},
+ builds:["m01"],feeds:["m03","m12"],
+ lessons:[
+  ["See tokens","Count tokens for the same sentence in short, long and non-English versions.","m02_l1_count_tokens.py"],
+  ["Token cost math","Turn token counts into cost with a price table.","m02_l2_cost.py"],
+  ["Embeddings by hand","Tiny 3-D vectors for ‘cat’, ‘dog’, ‘car’; measure closeness.","m02_l3_toy_vectors.py"],
+  ["Real embeddings","Embed 10 sentences and print a similarity table.","m02_l4_real_embeddings.py"]
+ ],
+ done:["You can explain why one word can be several tokens","You can estimate the cost of a prompt from its token count"],
+ terms:["token","tokenizer","vocabulary","token ID","embedding","vector","positional information"],
+ code:{cap:"m02_l1_count_tokens.py (count before you send)",src:`import anthropic
+
+client = anthropic.Anthropic()
+for text in ["Hello world", "Unbelievably antidisestablishmentarian", "नमस्ते दुनिया"]:
+    count = client.messages.count_tokens(
+        model="claude-sonnet-5-5",
+        messages=[{"role": "user", "content": text}],
+    )
+    print(f"{count.input_tokens:>4} tokens  <-  {text}")`},
+ on:[],
+ iq:{q:[["Novice","What is a token?"],["Beginner","Why are LLM limits measured in tokens, not words?"],["Advanced","What is an embedding and why do similar meanings end up close together?"],["Staff","How does tokenization affect cost and fairness for a product serving many languages?"]],
+   crux:"Text → tokens → IDs → vectors. Everything the model does, and everything you pay for, happens in tokens; meaning lives in the geometry of the vectors."},
+ links:["hfcourse","docs","embed"]},
+
+{id:"m03",part:"1",title:"Transformers and attention",lv:2,time:"1 week",
+ adds:"You understand how the brain thinks one token at a time, and why context and order matter.",
+ concept:{
+  one:"A transformer reads all tokens at once and, in every layer, lets each token ‘pay attention’ to the other tokens that matter for it; at the end it outputs a probability for every possible next token.",
+  analogy:"A meeting where, before speaking, each person glances around the room and listens more closely to the few people most relevant to what they’re about to say. Do that 50 times in a row (layers) and the group understands the topic deeply.",
+  flow:["Token vectors","Self-attention","Feed-forward","Repeat × N layers","Scores for every token","Pick next token"],
+  how:["Each token vector is turned into three vectors: a query (what am I looking for?), a key (what do I offer?), and a value (what I pass along).","Attention score = how well one token’s query matches another token’s key. Softmax turns scores into weights that sum to 1.","Each token’s new vector is the weighted mix of everyone’s values. Many attention ‘heads’ do this in parallel, each noticing different relationships.","A feed-forward network then processes each token. Stack dozens of these layers.","In chat models (decoder-only), a token may only look at earlier tokens, never future ones. The last token’s output becomes a probability for each word in the vocabulary."],
+  why:"This explains context windows (attention over all tokens), why cost grows with long prompts, why order and placement of instructions matter, and why the model generates one token at a time.",
+  limits:"Attention over very long contexts gets spread thin, so recall of details in huge prompts can drop (context rot). Bigger windows don’t remove the need to choose context carefully.",
+  mistakes:["Thinking the model looks words up in a database.","Thinking the model plans the whole answer before writing; it generates token by token (thinking modes give it room to reason first)."]},
+ builds:["m02"],feeds:["m04","m05","m10"],
+ lessons:[
+  ["Attention in numpy","3 tokens, Q/K/V, softmax, print the weights.","m03_l1_attention.py"],
+  ["Causal mask","Block future tokens; watch the weights change.","m03_l2_mask.py"],
+  ["Next-token probabilities","Softmax over a toy vocabulary; sample a word.","m03_l3_next_token.py"],
+  ["Read the paper’s figure","Map the Attention Is All You Need diagram to your code.","notes/03_paper.md"]
+ ],
+ done:["You can explain query, key and value in plain words","Your numpy script prints attention weights where each row sums to 1"],
+ terms:["transformer","self-attention","query/key/value","softmax","attention head","layer","decoder-only","causal mask"],
+ code:{cap:"m03_l1_attention.py (runs with only numpy)",src:`import numpy as np
+
+np.random.seed(0)
+X = np.random.randn(3, 4)                      # 3 tokens, 4 numbers each
+Wq, Wk, Wv = (np.random.randn(4, 4) for _ in range(3))
+Q, K, V = X @ Wq, X @ Wk, X @ Wv               # query, key, value per token
+
+scores = Q @ K.T / np.sqrt(4)                  # how well each query matches each key
+scores += np.triu(np.ones((3, 3)), k=1) * -1e9 # causal mask: no peeking ahead
+weights = np.exp(scores - scores.max(axis=1, keepdims=True))
+weights /= weights.sum(axis=1, keepdims=True)  # softmax: each row sums to 1
+
+print(np.round(weights, 2))                    # who attends to whom
+print(weights @ V)                             # new token vectors`},
+ on:[["Recurrent networks (RNN/LSTM) reading one word at a time","Transformers (2017) process all tokens in parallel with attention; today’s LLMs are transformer-based."]],
+ iq:{q:[["Novice","What is a transformer?"],["Beginner","What does attention do?"],["Advanced","Why can’t a decoder token attend to future tokens, and what does that imply for generation?"],["Staff","How do attention costs shape decisions about context length, caching and latency in production?"]],
+   crux:"Attention lets every token weigh every earlier token; stacked layers build understanding; the output is a probability for the next token. Long contexts are possible but not free, and recall degrades."},
+ links:["attention","hfcourse"]},
+
+{id:"m04",part:"1",title:"How LLMs are trained",lv:2,time:"4–5 days",
+ adds:"You know why a model knows things, why it follows instructions, why it refuses, and why it has a knowledge cutoff.",
+ concept:{
+  one:"A model is built in stages: pretraining on huge text to predict the next token, then post-training that teaches it to follow instructions, be helpful and safe, and reason.",
+  analogy:"A student who first reads an entire library (pretraining), then takes a course on answering questions properly (instruction tuning), then gets feedback from tutors on which answers are better (preference training), then practises hard problems where the answer can be checked (reasoning training).",
+  flow:["Pretraining","Base model","Instruction tuning","Preference tuning","Reasoning RL","Assistant model"],
+  how:["Pretraining: predict the next token over trillions of tokens. The result, a base model, knows a lot but just continues text.","Instruction tuning (supervised fine-tuning): train on examples of instructions with good responses so it answers instead of rambling.","Preference tuning: people (RLHF) or AI judged by written principles (RLAIF, Constitutional AI) compare answers; the model is pushed toward preferred ones.","Reasoning training: reinforcement learning on tasks with checkable answers (math, code) teaches longer, more careful thinking.","Knowledge stops at the training data’s cutoff date; anything later must come from tools or RAG."],
+  why:"Explains hallucination (it predicts plausible text), refusals (preference/safety training), knowledge cutoffs, and why post-training choices make models feel different.",
+  limits:"You will almost never pretrain a model. You will choose one and adapt it (Module 07). Training details of commercial models are only partly public.",
+  mistakes:["Thinking the model ‘looks things up’ during normal chat.","Expecting knowledge of events after the cutoff without a tool.","Assuming bigger always means better for your task."]},
+ builds:["m03"],feeds:["m06","m07"],
+ lessons:[
+  ["Base vs assistant","Compare how a base model and a chat model respond (via an open model on Hugging Face).","notes/04_base_vs_chat.md"],
+  ["Read InstructGPT’s figure","Sketch the three-step RLHF pipeline in your own words.","notes/04_rlhf.md"],
+  ["Constitutional AI in one page","How written principles replace some human labels.","notes/04_cai.md"],
+  ["Probe the cutoff","Ask about a recent event with and without a web search tool.","m04_l4_cutoff.py"]
+ ],
+ done:["You can draw the training pipeline from base model to assistant","You can explain why a model can be confidently wrong"],
+ terms:["pretraining","base model","instruction tuning (SFT)","RLHF","RLAIF","Constitutional AI","reward model","reasoning RL","knowledge cutoff"],
+ code:null,
+ on:[["‘Just make the pretraining model bigger’ as the main lever","Since 2024 a large share of gains come from post-training: preference tuning and reinforcement learning for reasoning."]],
+ iq:{q:[["Novice","How is an LLM trained?"],["Beginner","What is RLHF?"],["Advanced","Why do models hallucinate, given how they’re trained?"],["Staff","Given what post-training does, when would you fine-tune versus prompt versus retrieve?"]],
+   crux:"Pretraining gives knowledge and language; post-training gives behavior. The model optimizes for plausible, preferred answers, not for truth, so grounding and evals are your job."},
+ links:["instructgpt","cai","hfcourse"]},
+
+{id:"m05",part:"1",title:"Inference: generation, context, speed",lv:2,time:"4–5 days",
+ adds:"You can predict latency and cost, set generation controls, and know where thinking tokens go.",
+ concept:{
+  one:"At inference the model first reads your whole prompt in one parallel pass (prefill), then writes the answer one token at a time (decode), choosing each token by sampling from the probabilities.",
+  analogy:"Reading a whole letter quickly, then writing the reply one word at a time, where each new word depends on everything written so far.",
+  flow:["Prompt","Prefill (parallel)","First token","Decode loop","Sample next token","Stop: end or max_tokens"],
+  how:["Prefill processes all input tokens together; it drives time to first token (TTFT).","Decode generates tokens one by one; output length drives total time and output cost.","A KV cache stores each token’s attention keys and values so earlier tokens aren’t recomputed. Prompt caching reuses that work across requests that share a prefix.","Sampling settings shape choice: lower randomness gives more repeatable answers, higher gives more variety.","Generation stops at an end-of-turn, a stop sequence, or max_tokens. Thinking tokens, when enabled, are generated before the answer and are billed and counted like output."],
+  why:"Lets you reason about cost (input vs output tokens), latency (TTFT vs tokens per second), and why streaming improves perceived speed.",
+  limits:"Even with identical settings, outputs can differ between runs; design and test for variation instead of assuming determinism.",
+  mistakes:["Setting max_tokens too low and getting cut-off answers (stop_reason max_tokens).","Ignoring output length when estimating cost.","Turning on maximum thinking for every simple request."]},
+ builds:["m03"],feeds:["m08","m36"],
+ lessons:[
+  ["Measure TTFT","Time first token vs total time with streaming.","m05_l1_ttft.py"],
+  ["Output length vs time","Ask for 50, 500, 2000 words; plot time and cost.","m05_l2_length.py"],
+  ["Hit max_tokens","Force a cut-off and handle stop_reason max_tokens.","m05_l3_max_tokens.py"],
+  ["Thinking on and off","Compare quality, latency and tokens with adaptive thinking at two effort levels.","m05_l4_thinking.py"]
+ ],
+ done:["You can explain prefill vs decode","You measured TTFT and tokens/second for one prompt"],
+ terms:["inference","prefill","decode","TTFT","tokens per second","KV cache","sampling","max_tokens","stop sequence","thinking tokens"],
+ code:null,
+ on:[["Manual extended thinking with a fixed budget_tokens on every request","Adaptive thinking with an effort level on newer Claude models; budget_tokens remains for older models."]],
+ iq:{q:[["Novice","Why does the answer appear word by word?"],["Beginner","What drives latency in an LLM call?"],["Advanced","What is the KV cache and how does prompt caching use the same idea?"],["Staff","You must halve p95 latency of an agent without losing quality. Where do you look first?"]],
+   crux:"Latency = prefill (input size) + decode (output length). Cache shared prefixes, shorten outputs, stream, and spend thinking only where it changes the answer."},
+ links:["thinking","extthink","caching"]},
+
+{id:"m06",part:"1",title:"Choosing a model",lv:2,time:"3 days",
+ adds:"You can pick the right model per step by quality, latency, cost, context and modality, and justify it with your own tests.",
+ concept:{
+  one:"Model choice is a trade-off between capability, speed, price, context length, modalities, and control, made per task and confirmed with your own evals.",
+  analogy:"Hiring for a team: a senior expert for the hard calls, quick generalists for routine work, and a specialist when the job is narrow. You don’t pay senior rates for filing.",
+  flow:["Define the task","Shortlist models","Run your eval set","Compare quality, cost, latency","Route per step","Re-test on upgrades"],
+  how:["Closed API models (for example Claude’s Opus, Sonnet, Haiku tiers) trade control for top capability and zero ops.","Open-weight models can be self-hosted for data control or cost at scale, at the price of running GPUs.","Reasoning (thinking) helps multi-step problems; it adds latency and tokens.","Check context window, vision/document support, tool use quality, and regional/cloud availability (direct API, AWS, Google Cloud, Microsoft Foundry).","Route: a small fast model for classification or extraction, a larger one for planning or hard reasoning."],
+  why:"In production, model choice is often the largest lever on cost and latency.",
+  limits:"Public benchmarks rarely match your task. Models also get deprecated; plan upgrades and keep evals ready.",
+  mistakes:["Using the biggest model everywhere.","Choosing by leaderboard instead of your own eval set.","Hard-coding one model name across the codebase."]},
+ builds:["m04"],feeds:["m07","m36"],
+ lessons:[
+  ["Same task, three tiers","Run 20 cases through a small, medium and large model; record quality, latency, cost.","m06_l1_compare.py"],
+  ["A simple router","Classify difficulty, then send to a cheap or strong model.","m06_l2_router.py"],
+  ["Open-weight trial","Run a small open model locally and compare on the same 20 cases.","m06_l3_open_model.md"],
+  ["Model config in one place","Read model names from config so upgrades are one line.","m06_l4_config.py"]
+ ],
+ done:["A table of quality, latency and cost for three models on your own 20 cases","A router that sends easy cases to a cheaper model"],
+ terms:["model tier","open-weight","closed model","reasoning model","multimodal","context window","model routing","deprecation"],
+ code:null,on:[],
+ iq:{q:[["Novice","Which model should I use?"],["Beginner","When would you choose a smaller model?"],["Advanced","Open-weight vs closed API: what are the trade-offs?"],["Staff","Design a model strategy for 12 agents across 3 clouds with a cost target and a deprecation plan."]],
+   crux:"There is no best model, only the best model for a step at a price. Decide with your own evals, route by difficulty, and keep model choice configurable."},
+ links:["intro","hfmodels","evals"]},
+
+{id:"m07",part:"1",title:"Adapting a model: prompt, RAG, or fine-tune",lv:3,time:"1 week",
+ adds:"A decision ladder for making a general model good at your job, and the concepts of fine-tuning, LoRA and distillation.",
+ concept:{
+  one:"You adapt a model by changing what it sees (prompting, RAG) or by changing its weights (fine-tuning). Use the cheapest step that works.",
+  analogy:"Helping a capable new hire: first give clear instructions (prompt), then give them the company wiki (RAG), and only send them on a training course (fine-tune) if they keep doing the task in the wrong style.",
+  flow:["Prompt","Few-shot examples","RAG for knowledge","Fine-tune for behavior","Distill to a smaller model"],
+  how:["Prompting and examples change behavior instantly with no training.","RAG adds knowledge that is private, large or changing, and gives citations.","Fine-tuning trains on example input/output pairs to change style, format, or narrow-task behavior.","LoRA (a parameter-efficient method) freezes the model and trains small add-on matrices, making fine-tuning far cheaper.","Distillation trains a smaller model to imitate a larger one’s outputs, for speed and cost."],
+  why:"‘Should we fine-tune?’ is one of the most common architecture questions. The right answer usually starts with ‘not yet’.",
+  limits:"Fine-tuning is a poor way to add facts: they go stale and can’t be cited. It needs good data, evals, and re-training when the base model changes. Fine-tuning availability varies by provider and model.",
+  mistakes:["Fine-tuning to teach company documents instead of using RAG.","Fine-tuning before writing a strong prompt and an eval set.","Forgetting the cost of maintaining a fine-tuned model through upgrades."]},
+ builds:["m04","m06"],feeds:["m09","m13"],
+ lessons:[
+  ["The ladder in practice","Solve one task with prompt only, then few-shot, then RAG; score each.","m07_l1_ladder.py"],
+  ["LoRA concept","Count trainable parameters with and without LoRA on a small open model.","m07_l2_lora_params.py"],
+  ["Tiny fine-tune (optional)","Fine-tune a small open model on 200 examples with a LoRA adapter.","m07_l3_lora_tune.ipynb"],
+  ["Decision memo","Write a one-page ‘prompt vs RAG vs fine-tune’ recommendation for a real use case.","notes/07_decision.md"]
+ ],
+ done:["You can explain when fine-tuning beats RAG and when it doesn’t","A scored comparison of prompt, few-shot and RAG on one task"],
+ terms:["fine-tuning","supervised fine-tuning","PEFT","LoRA","adapter","distillation","catastrophic forgetting"],
+ code:null,
+ on:[["Fine-tune the model on your documents so it ‘knows’ them","RAG for knowledge (fresh, citable); fine-tune for behavior, format, or a cheaper specialized model."]],
+ iq:{q:[["Novice","What is fine-tuning?"],["Beginner","RAG or fine-tuning for our product manuals?"],["Advanced","What is LoRA and why is it cheaper?"],["Staff","A team wants to fine-tune for accuracy. How do you decide, and what do they need first?"]],
+   crux:"Change the input before you change the weights. RAG adds knowledge; fine-tuning shapes behavior; neither works without an eval set that proves it helped."},
+ links:["lora","hfcourse","effective"]}
+);
+
+M.push(
+{id:"m08",part:"2",title:"Your first LLM API call",lv:2,time:"1 week",
+ adds:"Your code can talk to a model: send messages, keep a conversation, stream, count cost, survive errors.",
+ concept:{
+  one:"An LLM API call sends a list of messages and settings, and gets back content blocks plus a stop_reason; the API remembers nothing, so you resend the history each time.",
+  analogy:"Texting someone with amnesia: every message must include the whole thread so far, or they won’t know what you’re talking about.",
+  flow:["Build messages","Call API","Get content blocks","Check stop_reason","Append to history","Next turn"],
+  how:["Set model, max_tokens and messages (roles user/assistant), plus an optional system prompt.","The reply is a list of blocks (text, tool_use, thinking). Read each block by its type.","stop_reason says why it stopped: end_turn, max_tokens, tool_use, and others.","usage reports input and output tokens for cost tracking.","Handle rate limits, overloads and timeouts with retries and backoff."],
+  why:"Every agent is built from this call. Getting history, errors and usage right here prevents most later bugs.",
+  limits:"Long histories grow cost and latency every turn; Module 10 and 19 teach how to keep them small.",
+  mistakes:["Reading only the first content block.","Retrying instantly in a tight loop on 429s.","Hard-coding the API key."]},
+ builds:["m01","m05"],feeds:["m09","m11","m16"],
+ lessons:[
+  ["First call","Send one message, print every block.","m08_l1_first_call.py"],
+  ["Chat loop","Terminal chatbot that remembers the conversation.","m08_l2_chat_loop.py"],
+  ["System prompt","Give a role and rules that apply to every turn.","m08_l3_system.py"],
+  ["Streaming","Print words as they arrive.","m08_l4_stream.py"],
+  ["Usage and cost","Print tokens and cost per turn.","m08_l5_usage.py"],
+  ["Errors and retries","Bad key, tiny max_tokens, 429: handle each clearly.","m08_l6_errors.py"]
+ ],
+ done:["From a blank file: a terminal chatbot with memory that prints tokens per turn","It handles a forced error with a clear message"],
+ terms:["Messages API","content block","stop_reason","system prompt","streaming","usage","rate limit","backoff"],
+ code:{cap:"m08_l1_first_call.py",src:`import anthropic
+
+client = anthropic.Anthropic()          # reads ANTHROPIC_API_KEY
+
+message = client.messages.create(
+    model="claude-sonnet-5-5",
+    max_tokens=1000,
+    messages=[{"role": "user", "content": "Explain an AI agent in one sentence."}],
+)
+
+for block in message.content:           # a reply is a list of blocks
+    if block.type == "text":
+        print(block.text)
+
+print(message.stop_reason, message.usage.input_tokens, message.usage.output_tokens)`},
+ on:[["Text Completions API with \"Human:/Assistant:\" prompt strings","Messages API with role-based messages and content blocks."],["docs.anthropic.com links","platform.claude.com/docs (old URLs still resolve)."]],
+ iq:{q:[["Novice","Walk me through one API call."],["Beginner","How does a chatbot remember earlier messages?"],["Advanced","How do you handle rate limits and timeouts in production?"],["Staff","Design a retry policy that doesn’t make an outage worse."]],
+   crux:"Each call is stateless: you send the full message list and get blocks plus a stop_reason. Memory is the list you keep; resilience is backoff with jitter, timeouts and limits."},
+ links:["start","apiov","stop"]},
+
+{id:"m09",part:"2",title:"Prompt engineering",lv:2,time:"1 week",
+ adds:"Your instructions reliably get the behavior you want, and you can prove a prompt got better.",
+ concept:{
+  one:"Prompt engineering is writing instructions, context and examples so the model does the task the way you intend, and testing that it does.",
+  analogy:"Briefing a brilliant contractor who has never seen your company: state the goal, the audience, the constraints, show one example of good work, and say what to do when unsure.",
+  flow:["Goal","Context","Instructions","Examples","Output format","Test on fixed inputs"],
+  how:["Be clear and direct; say the goal and who the output is for.","Give examples: a few diverse ones beat a long list of rules.","Separate parts with XML tags such as <instructions>, <document>, <example>.","Give a role in the system prompt when expertise or tone matters.","Let the model think first on hard tasks (ask for reasoning or enable thinking).","Chain prompts: split a hard task into steps where each output feeds the next.","Treat prompts as code: files, versions, and a fixed test set."],
+  why:"It is the cheapest and fastest quality lever, and every later technique (RAG, tools, agents) still runs on prompts.",
+  limits:"A prompt can’t add knowledge the model lacks (use RAG) or guarantee a format (use structured outputs). ‘Magic phrases’ rarely transfer between models.",
+  mistakes:["Changing prompts without a test set.","Burying the actual instruction under pages of context.","Giving examples that are all the same kind."]},
+ builds:["m08"],feeds:["m10","m11","m20"],
+ lessons:[
+  ["Vague → clear","Rewrite one vague prompt; compare on 10 inputs.","m09_l1_clarity.py"],
+  ["Examples","Add 3 diverse examples; measure the change.","m09_l2_examples.py"],
+  ["XML structure","Separate instructions and data with tags.","m09_l3_xml.py"],
+  ["Let it think","Hard task with and without reasoning first.","m09_l4_think.py"],
+  ["Prompt chaining","Extract → analyze → write, as three calls.","m09_l5_chain.py"],
+  ["Prompts as code","Prompt files under Git with a tiny test runner.","prompts/ + m09_l6_runner.py"]
+ ],
+ done:["You improved a prompt and proved it on 10 fixed inputs","Your prompts live in versioned files"],
+ terms:["system prompt","few-shot","XML tags","role prompting","chain of thought","prompt chaining","prompt template"],
+ code:null,
+ on:[["Hunting for magic phrasing and tricks","Clear briefs, good examples, structure, and a test set; then context engineering (next module)."]],
+ iq:{q:[["Novice","What makes a good prompt?"],["Beginner","Why use examples and XML tags?"],["Advanced","How do you know a prompt change actually helped?"],["Staff","How do you version, test and roll out prompt changes across many teams?"]],
+   crux:"A good prompt is a good brief: goal, context, constraints, examples, format. A prompt is only ‘better’ if a fixed test set says so."},
+ links:["prompt"]},
+
+{id:"m10",part:"2",title:"Context engineering",lv:3,time:"1 week",
+ adds:"You decide every token the model sees at each step, so quality stays high as tasks get long.",
+ concept:{
+  one:"Context engineering is choosing the smallest set of high-signal tokens (instructions, tools, examples, history, retrieved data) to put in the window at each step.",
+  analogy:"Packing a backpack for a hike: everything useful costs weight. Bring exactly what this stretch of trail needs, and pick up supplies at the next stop instead of carrying the whole store.",
+  flow:["System prompt","Tool definitions","Examples","History","Retrieved data","Just-in-time lookups"],
+  how:["The context window is a finite attention budget; as it fills, recall of details drops (context rot).","Write the system prompt at the right altitude: specific enough to guide, general enough to adapt.","Keep tools few, distinct and well described; overlapping tools confuse the model.","Load data just in time with tools (search, read file) instead of preloading everything.","For long tasks: compact old history, clear stale tool results, keep structured notes, and use sub-agents to keep messy work out of the main context."],
+  why:"Agents run many steps; without context engineering, quality falls and cost rises with every turn.",
+  limits:"Over-compressing loses details the model later needs. Measure with evals when you trim.",
+  mistakes:["Dumping whole documents ‘just in case’.","Giving 40 tools when 6 would do.","Never clearing old tool outputs."]},
+ builds:["m09","m03"],feeds:["m19","m15","m21"],
+ lessons:[
+  ["Context rot demo","Hide one fact in growing piles of text; record recall.","m10_l1_rot.py"],
+  ["Right-altitude system prompt","Rewrite an over-specific and an over-vague prompt.","m10_l2_altitude.md"],
+  ["Just-in-time retrieval","Replace a preloaded document with a search tool.","m10_l3_jit.py"],
+  ["Compaction","Summarize old turns when history passes a token budget.","m10_l4_compact.py"]
+ ],
+ done:["You can explain context rot and show it in a demo","A long task stays under a token budget with stable quality"],
+ terms:["context window","attention budget","context rot","just-in-time retrieval","compaction","context editing","structured notes"],
+ code:null,
+ on:[["Prompt engineering as the main skill","Context engineering: curate everything in the window, every step (Anthropic, Sep 2025)."]],
+ iq:{q:[["Novice","What is a context window?"],["Beginner","Prompt engineering vs context engineering?"],["Advanced","What is context rot and how do you fight it?"],["Staff","Design context management for an agent that runs for hours over thousands of files."]],
+   crux:"Context is a budget, not a bucket. Give each step the smallest high-signal set, fetch the rest just in time, and compact or isolate the noise."},
+ links:["context","caching"]},
+
+{id:"m11",part:"2",title:"Structured outputs",lv:2,time:"3–4 days",
+ adds:"The model returns data your code can trust to parse: typed objects instead of prose.",
+ concept:{
+  one:"Structured outputs force the model’s response (or tool inputs) to match a JSON Schema, so your program always gets valid, parseable data.",
+  analogy:"Giving someone a paper form with labelled boxes instead of a blank page: they can still write the wrong value, but they can’t skip a box or invent a new one.",
+  flow:["Define schema","Send with request","Constrained decoding","Valid JSON","Validate values","Use in code"],
+  how:["Describe the shape you want as JSON Schema, or as a Pydantic model in Python.","Pass it with output_config (JSON outputs) or set strict: true on a tool (strict tool use).","Constrained decoding means the model can only generate tokens that keep the output valid against the schema.","Your code still checks values (ranges, business rules), because valid shape ≠ correct content."],
+  why:"Agents pass data between steps; one malformed JSON breaks the chain. This removes a whole class of bugs.",
+  limits:"Some JSON Schema features aren’t supported; check the limitations list. Correctness still needs validation and evals.",
+  mistakes:["Asking for JSON in the prompt and parsing with regex.","Trusting values just because the JSON parsed."]},
+ builds:["m08","m09"],feeds:["m16","m28"],
+ lessons:[
+  ["The problem","Parse free-text answers; collect the failures.","m11_l1_problem.py"],
+  ["JSON outputs","Same task with output_config and a schema.","m11_l2_json_schema.py"],
+  ["Pydantic in, typed object out","client.messages.parse() with a model.","m11_l3_pydantic.py"],
+  ["Strict tool inputs","strict: true on a tool.","m11_l4_strict.py"],
+  ["Valid isn’t correct","Business-rule checks on parsed data.","m11_l5_validate.py"]
+ ],
+ done:["Extractor returns validated objects for 20 messy inputs with zero parse errors"],
+ terms:["JSON Schema","constrained decoding","JSON outputs","strict tool use","Pydantic","validation"],
+ code:{cap:"m11_l2_json_schema.py (key part)",src:`response = client.messages.create(
+    model="claude-sonnet-5-5",
+    max_tokens=1024,
+    messages=[{"role": "user",
+               "content": "Extract: Invoice 4411 from Acme, $1,200, due Dec 1"}],
+    output_config={
+        "format": {
+            "type": "json_schema",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "invoice_id": {"type": "string"},
+                    "vendor": {"type": "string"},
+                    "amount_usd": {"type": "number"},
+                    "due_date": {"type": "string"},
+                },
+                "required": ["invoice_id", "vendor", "amount_usd", "due_date"],
+                "additionalProperties": False,
+            },
+        }
+    },
+)`},
+ on:[["Ask for JSON in the prompt, then regex or json.loads with retries","Structured outputs (GA since Nov 2025): schema-constrained decoding, plus strict tool use."]],
+ iq:{q:[["Novice","How do you get JSON from an LLM?"],["Beginner","How do you guarantee valid JSON?"],["Advanced","The JSON is valid but the values are wrong. Now what?"],["Staff","How do you evolve an output schema without breaking downstream consumers?"]],
+   crux:"Constrained decoding guarantees shape, not truth. Validate values in code, test with evals, and version schemas like an API."},
+ links:["so","strict","pyd"]},
+
+{id:"m12",part:"3",title:"Vector search",lv:3,time:"4–5 days",
+ adds:"Search by meaning: find the right passage even when it uses different words than the question.",
+ concept:{
+  one:"Vector search embeds documents and the question into vectors, then returns the documents whose vectors are closest to the question’s.",
+  analogy:"A library where books are shelved by topic in 3-D space instead of alphabetically. You stand where your question belongs and grab the nearest books.",
+  flow:["Chunks","Embed","Store vectors + metadata","Embed question","Nearest neighbors","Top-k results"],
+  how:["An embedding model turns each text chunk into a vector. Similar meaning → nearby vectors.","Closeness is usually measured with cosine similarity (angle between vectors).","A vector database stores vectors with metadata (source, page, date, owner).","Exact search compares against everything; approximate nearest neighbor indexes (like HNSW) trade a little accuracy for big speed.","Metadata filters restrict search (this tenant, this product, after this date)."],
+  why:"This is the engine under RAG and semantic search, and it’s how agents find information they weren’t given.",
+  limits:"Embeddings blur exact terms (part numbers, names, error codes); keyword search catches those (Module 14). Claude doesn’t provide an embedding model; Anthropic’s docs point to Voyage AI, and open models also work.",
+  mistakes:["Embedding documents and queries with different models.","Forgetting metadata, then being unable to filter or cite.","Never testing retrieval on its own."]},
+ builds:["m02"],feeds:["m13"],
+ lessons:[
+  ["Cosine by hand","5 sentences, numpy, a readable similarity table.","m12_l1_cosine.py"],
+  ["Embed your notes","Embed 50 of your own notes; query them.","m12_l2_embed.py"],
+  ["Chroma","Store vectors plus metadata; filter by a field.","m12_l3_chroma.py"],
+  ["Retrieval test","10 questions, check the right note is in the top 3.","m12_l4_test.py"]
+ ],
+ done:["Semantic search finds the right note for 8 of 10 test questions"],
+ terms:["embedding model","cosine similarity","vector database","nearest neighbor","ANN","HNSW","metadata filter","top-k"],
+ code:null,on:[],
+ iq:{q:[["Novice","What is vector search?"],["Beginner","Why cosine similarity?"],["Advanced","Exact vs approximate nearest neighbor: what do you trade?"],["Staff","Choose a vector store for 50M chunks with tenant isolation and daily updates."]],
+   crux:"Meaning becomes geometry; search becomes nearest neighbors. At scale the hard parts are filtering, freshness, isolation and evaluation, not the math."},
+ links:["embed","chroma"]},
+
+{id:"m13",part:"3",title:"RAG pipeline, end to end",lv:3,time:"1–2 weeks",
+ adds:"The model answers from your documents, cites them, and says when the answer isn’t there.",
+ concept:{
+  one:"Retrieval-augmented generation finds relevant passages first, puts them in the prompt, and asks the model to answer only from them with citations.",
+  analogy:"An open-book exam: the student doesn’t need to have memorized the book, but must find the right pages and quote them.",
+  flow:["Parse","Chunk","Embed & store","Retrieve","Build prompt","Grounded answer + citations"],
+  how:["Offline (indexing): parse documents (keep page numbers), split into chunks, embed, store with metadata.","Online (query): embed the question, retrieve top-k chunks, put them in the prompt inside tags.","Instruct: answer only from the passages, cite the source, say ‘not in the documents’ otherwise.","Return the answer with citations the user can check."],
+  why:"RAG is the standard way to give a model private, large or changing knowledge, with traceable answers.",
+  limits:"Answer quality is capped by retrieval quality. Bad parsing or chunking silently ruins everything downstream.",
+  mistakes:["Huge chunks that bury the answer, or tiny ones that lose context.","Not printing what was retrieved while debugging.","No instruction for ‘not found’, so the model guesses."]},
+ builds:["m11","m12"],feeds:["m14","m15","m30"],
+ lessons:[
+  ["Parse","PDF to text, keep page numbers.","rag/01_parse.py"],
+  ["Chunk","Size, overlap, split on headings.","rag/02_chunk.py"],
+  ["Embed and store","Vectors plus source and page.","rag/03_embed_store.py"],
+  ["Retrieve","Top-k; print the chunks.","rag/04_retrieve.py"],
+  ["Grounded answer","Cite pages; say when it isn’t there.","rag/05_answer.py"]
+ ],
+ done:["10 questions on one PDF: every answer cites a page","Out-of-scope questions get ‘not in the document’"],
+ terms:["indexing","chunking","overlap","top-k","grounding","citation","faithfulness"],
+ code:null,on:[],
+ iq:{q:[["Novice","Explain RAG."],["Beginner","How do you choose chunk size?"],["Advanced","How do you stop a RAG system from making things up?"],["Staff","Design RAG over 2M internal documents with per-user permissions."]],
+   crux:"Retrieve the right evidence, then generate only from it. Most RAG quality work is parsing, chunking and retrieval; generation is the easy part."},
+ links:["embed","halluc"]},
+
+{id:"m14",part:"3",title:"Advanced RAG",lv:4,time:"1–2 weeks",
+ adds:"Retrieval that finds the right chunks for hard questions, proven with numbers.",
+ concept:{
+  one:"Advanced RAG improves retrieval with keyword + vector search, reranking, chunk context, and query rewriting, and measures every change on an eval set.",
+  analogy:"A research librarian who searches both the catalogue (keywords) and by topic (meaning), skims 50 candidates, hands you the best 5, and rephrases your vague question first.",
+  flow:["Rewrite query","Hybrid search (BM25 + vectors)","Merge (RRF)","Rerank top 50","Keep best 5","Answer"],
+  how:["Build an eval set first: questions with the chunk(s) that should be found.","Hybrid search combines keyword matching (BM25: exact terms, codes, names) with vectors (meaning); merge rankings with reciprocal rank fusion.","A reranker re-scores the top candidates against the question more carefully.","Contextual retrieval adds a short description of where each chunk sits in its document before embedding.","Query rewriting turns vague or multi-part questions into better searches."],
+  why:"Most production RAG failures are retrieval misses. These techniques fix most of them.",
+  limits:"Each step adds latency and cost. Add only what your eval set proves helps.",
+  mistakes:["Tuning without an eval set.","Adding a reranker before fixing bad chunking."]},
+ builds:["m13"],feeds:["m15","m30"],
+ lessons:[
+  ["Eval set first","30 questions with expected chunks; recall@5 baseline.","rag/eval_set.json"],
+  ["Hybrid search","BM25 + vectors + RRF.","rag/06_hybrid.py"],
+  ["Reranking","Re-score top 50, keep 5.","rag/07_rerank.py"],
+  ["Contextual retrieval","Add context lines to chunks; re-measure.","rag/08_contextual.py"],
+  ["Query rewriting","Rewrite vague questions; re-measure.","rag/09_rewrite.py"]
+ ],
+ done:["A before/after table of recall@5 for each change"],
+ terms:["BM25","hybrid search","reciprocal rank fusion","reranker","contextual retrieval","query rewriting","recall@k","MRR"],
+ code:null,on:[],
+ iq:{q:[["Novice","What is reranking?"],["Beginner","Hybrid vs pure vector search?"],["Advanced","Your RAG returns the wrong chunks. What do you try first?"],["Staff","How do you measure RAG quality with very few labels?"]],
+   crux:"Measure retrieval separately from generation. Hybrid + rerank fixes most misses; every addition must earn its latency on the eval set."},
+ links:["ctxret","evals"]},
+
+{id:"m15",part:"3",title:"Agentic retrieval and knowledge graphs",lv:4,time:"1 week",
+ adds:"The agent decides what to look up, searches several times, and can follow relationships between facts.",
+ concept:{
+  one:"Agentic retrieval makes search a tool the agent calls when and how it chooses, repeatedly; knowledge graphs store entities and their relationships for questions that need connecting facts.",
+  analogy:"Instead of one librarian fetching books once, a detective decides what to check next based on each clue, and keeps a map of who is connected to whom.",
+  flow:["Question","Agent plans","Search tool","Read results","Search again / follow links","Answer with sources"],
+  how:["Fixed RAG retrieves once before answering. Agentic RAG exposes search (vector, keyword, file grep, SQL) as tools.","The agent can rephrase, search several sources, and stop when it has enough: multi-hop questions become possible.","Agentic search over files (list, grep, read) often works without any vector index, loading only what’s needed.","Knowledge graphs (for example GraphRAG) extract entities and relationships, then answer ‘how are these connected?’ and summary questions over a whole corpus."],
+  why:"Many real questions need more than one lookup. This is how research and coding agents find information.",
+  limits:"More calls mean more latency and cost, and less predictable behavior. Graph building is expensive; use it when relationships matter.",
+  mistakes:["Building a graph when hybrid search already passes the eval set.","No limit on search calls per question."]},
+ builds:["m14","m10"],feeds:["m17","m30"],
+ lessons:[
+  ["Search as a tool","Wrap your retriever as a tool; let the agent call it.","rag/10_agentic.py"],
+  ["Multi-hop questions","10 questions that need two lookups; compare fixed vs agentic.","rag/11_multihop.py"],
+  ["Agentic file search","list/grep/read tools over a folder, no index.","rag/12_file_search.py"],
+  ["Graph concept","Extract entities and relations from 5 docs; query a relationship.","rag/13_graph.py"]
+ ],
+ done:["Agentic retrieval beats fixed RAG on your multi-hop set, with a call budget"],
+ terms:["agentic RAG","multi-hop","agentic search","knowledge graph","entity","relation","GraphRAG"],
+ code:null,
+ on:[["One fixed retrieval step before every answer","Retrieval as a tool the agent calls just in time; keep fixed pipelines where latency must be predictable."]],
+ iq:{q:[["Novice","What is agentic RAG?"],["Beginner","Why search more than once?"],["Advanced","When does a knowledge graph beat vector search?"],["Staff","Design retrieval for a research agent with latency and cost budgets."]],
+   crux:"Let the agent choose when and how to search for hard, multi-step questions; keep a fixed pipeline when predictability matters; add graphs only when relationships are the question."},
+ links:["context","graphrag","effective"]}
+);
+
+M.push(
+{id:"m16",part:"4",title:"Tool use (function calling)",lv:3,time:"1 week",
+ adds:"The model can ask your code to act: query a database, call an API, read a file.",
+ concept:{
+  one:"Tool use lets the model reply with a structured request (tool name + inputs) instead of text; your code runs the tool and sends back the result for the model to use.",
+  analogy:"A manager who can’t leave the office fills in a request slip (‘call supplier X, ask about order 42’), an assistant does it and brings back the answer slip.",
+  flow:["Define tools","Model replies tool_use","Your code runs it","Send tool_result","Model answers"],
+  how:["Define each tool with a name, a description (when and why to use it) and an input_schema.","If the model decides a tool helps, the response has stop_reason tool_use and one or more tool_use blocks.","Your code runs the function and sends a tool_result block (matching tool_use_id) in the next user message.","If the tool fails, return the error as a tool_result with is_error so the model can recover.","tool_choice controls whether the model may, must, or must not use tools. Server tools (like web search) run on Anthropic’s side; client tools run in your code."],
+  why:"Tools turn a talker into a doer, and ground answers in live data.",
+  limits:"The model can pick the wrong tool or pass wrong inputs; descriptions, strict schemas and evals reduce that.",
+  mistakes:["Vague tool descriptions.","Huge tool outputs that flood the context.","Crashing on a tool error instead of reporting it back."]},
+ builds:["m08","m11"],feeds:["m17","m23"],
+ lessons:[
+  ["Define a tool","Name, description, input_schema.","m16_l1_define.py"],
+  ["Round trip","tool_use → run → tool_result → answer.","m16_l2_round_trip.py"],
+  ["Several tools","Watch how the model chooses; fix an overlap.","m16_l3_multi.py"],
+  ["Parallel calls","Return several results in one message.","m16_l4_parallel.py"],
+  ["Tool errors","is_error results and recovery.","m16_l5_errors.py"],
+  ["Good tool design","Small outputs, clear errors, one job per tool.","notes/16_tool_design.md"]
+ ],
+ done:["From a blank file: a weather + calculator assistant","A failing tool is reported back and the model recovers"],
+ terms:["tool_use","tool_result","input_schema","tool_choice","parallel tool use","client tool","server tool","is_error"],
+ code:{cap:"m16_l1_define.py: a tool definition",src:`tools = [{
+    "name": "get_weather",
+    "description": "Get the current weather for a city. "
+                   "Use when the user asks about weather or temperature.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "city": {"type": "string", "description": "City name, e.g. Chicago"}
+        },
+        "required": ["city"],
+    },
+}]`},
+ on:[["OpenAI’s functions / function_call request fields","tools / tool_choice. Same idea across providers."]],
+ iq:{q:[["Novice","What is function calling?"],["Beginner","Does the model run the tool?"],["Advanced","How do you design tools an agent uses well?"],["Staff","An agent picks the wrong tool 15% of the time. How do you find out why and fix it?"]],
+   crux:"The model only emits a structured request; your code executes it. Tool quality is description, scope and output design, measured with evals."},
+ links:["tooluse","toolsfor","strict"]},
+
+{id:"m17",part:"4",title:"The agent loop",lv:3,time:"1 week",
+ adds:"Your first real agent: it keeps calling tools until the job is done, within limits you set.",
+ concept:{
+  one:"An agent is tool use inside a loop: call the model, run any requested tools, append the results, and repeat until the model stops asking for tools.",
+  analogy:"A detective’s routine: think about the case, follow one lead, read what came back, think again, until the case is closed or the deadline hits.",
+  flow:["Call model","tool_use?","Run tools","Append results","Loop","end_turn → answer"],
+  how:["Keep one messages list for the whole task.","After each model call, append the assistant content. If stop_reason is tool_use, run the tools and append a user message with the tool_results.","Stop on end_turn, and always enforce a maximum number of steps.","Ask a human before risky or irreversible tools.","Log every step; this becomes tracing later. SDK tool runners can run this loop for you once you’ve written it yourself."],
+  why:"This loop is the core of every agent product, from coding agents to research agents.",
+  limits:"Loops can wander, repeat, or run up cost; step limits, budgets and good tools keep them on track.",
+  mistakes:["No maximum step limit.","Not appending the assistant turn before the tool results.","Letting the agent delete or send without approval."]},
+ builds:["m16","m00"],feeds:["m18","m19","m20","m25"],
+ lessons:[
+  ["The real loop","Your Module 00 loop with Claude as the brain.","m17_l1_agent.py"],
+  ["Stop conditions","end_turn, max steps, budget.","m17_l2_stops.py"],
+  ["Human approval","Pause before destructive tools.","m17_l3_approval.py"],
+  ["Step log","Write every call and result to a file.","m17_l4_log.py"],
+  ["Tool runner","Let the SDK run the loop; compare.","m17_l5_runner.py"]
+ ],
+ done:["A file-research agent answers questions about a folder","You can explain every message in its history"],
+ terms:["agent loop","stop_reason","max steps","human-in-the-loop","tool runner","transcript"],
+ code:{cap:"m17_l1_agent.py: the real loop",src:`messages = [{"role": "user", "content": question}]
+for step in range(10):                                  # safety brake
+    resp = client.messages.create(model=MODEL, max_tokens=1024,
+                                  tools=tools, messages=messages)
+    messages.append({"role": "assistant", "content": resp.content})
+    if resp.stop_reason != "tool_use":
+        break                                           # end_turn: done
+    results = []
+    for block in resp.content:
+        if block.type == "tool_use":
+            output = TOOLS[block.name](**block.input)   # YOUR code runs it
+            results.append({"type": "tool_result",
+                            "tool_use_id": block.id,
+                            "content": str(output)})
+    messages.append({"role": "user", "content": results})`},
+ on:[],
+ iq:{q:[["Novice","Write an agent loop."],["Beginner","How do you stop an agent looping forever?"],["Advanced","When should a human approve an action?"],["Staff","How do you make a long-running agent resumable after a crash?"]],
+   crux:"Call, run requested tools, append results, repeat until end_turn. Production adds step and cost budgets, approvals for irreversible actions, and a saved transcript to resume from."},
+ links:["effective","tooluse","stop"]},
+
+{id:"m18",part:"4",title:"Planning and reasoning in agents",lv:4,time:"1 week",
+ adds:"Agents that break big tasks into steps, check their own work, and think between tool calls.",
+ concept:{
+  one:"Planning is how an agent decides the sequence of steps; reasoning patterns like ReAct, plan-and-execute and reflection make that sequence more reliable.",
+  analogy:"A good engineer on a big task: writes a short plan, works through it, checks results after each step, and revises the plan when something surprising happens.",
+  flow:["Understand goal","Plan steps","Act","Check result","Revise plan","Finish & verify"],
+  how:["ReAct: alternate reasoning and acting; each observation shapes the next thought.","Plan-and-execute: write a plan first (often a to-do list), then work through it, updating it as you learn.","Reflection / self-critique: review the draft or the result against the goal before finishing.","Interleaved thinking: the model can think between tool calls, reflecting on each result before the next action.","Decomposition: split a big task into sub-tasks, sometimes handed to sub-agents."],
+  why:"Long, multi-step tasks fail mostly from poor planning, not from a single bad answer.",
+  limits:"More thinking and reflection cost tokens and time; use them where tasks are long or high-stakes.",
+  mistakes:["A rigid plan the agent can’t revise.","Reflection that only rephrases instead of checking against criteria."]},
+ builds:["m17","m05"],feeds:["m20","m21"],
+ lessons:[
+  ["ReAct trace","Read a transcript and label thought / action / observation.","m18_l1_react.py"],
+  ["To-do list plan","Agent writes and updates a todo file as it works.","m18_l2_todo.py"],
+  ["Self-check","Add a verify step with explicit criteria.","m18_l3_verify.py"],
+  ["Thinking between tools","Compare with and without thinking on a 6-step task.","m18_l4_interleaved.py"]
+ ],
+ done:["A 6-step task finishes more often with plan + verify than without, on 10 runs"],
+ terms:["ReAct","plan-and-execute","reflection","self-critique","task decomposition","interleaved thinking"],
+ code:null,on:[],
+ iq:{q:[["Novice","How does an agent plan?"],["Beginner","What is ReAct?"],["Advanced","Plan-and-execute vs ReAct: when does each win?"],["Staff","How do you make a 50-step agent reliable without making it slow and expensive?"]],
+   crux:"Reliability on long tasks comes from explicit plans, checks against clear criteria, and room to think between actions, spent where the task needs it."},
+ links:["effective","thinking"]},
+
+{id:"m19",part:"4",title:"Memory",lv:3,time:"1 week",
+ adds:"Agents that remember across turns and sessions without overflowing the context window.",
+ concept:{
+  one:"Short-term memory is what’s in the context window now; long-term memory is information saved outside it and brought back when relevant.",
+  analogy:"Your desk vs your filing cabinet: the desk holds what you’re working on; the cabinet holds everything else, and you pull a folder only when you need it.",
+  flow:["Conversation","Short-term (window)","Write important facts","Long-term store","Retrieve when relevant","Back into context"],
+  how:["Short-term: the messages list. Trim, compact, or clear old tool results to keep it small.","Long-term: save facts, preferences or past results to a file or database; retrieve by key or by similarity.","Kinds of memory: episodic (what happened), semantic (facts), procedural (how to do things).","Prompt caching makes a long, repeated prefix cheaper and faster; it is not memory, but it changes the economics.","Memory must respect privacy: what’s stored, for whom, for how long, and how it’s deleted."],
+  why:"Useful assistants remember; long tasks need notes that survive context limits.",
+  limits:"Bad memories are worse than none: wrong or stale facts get repeated with confidence. Memory needs review and expiry.",
+  mistakes:["Storing everything forever.","Retrieving memories without checking they’re still true.","Mixing one user’s memory into another’s context."]},
+ builds:["m17","m10"],feeds:["m21","m26"],
+ lessons:[
+  ["Trim and compact","Keep history under a token budget.","m19_l1_compact.py"],
+  ["Long-term store","Save and retrieve user facts in SQLite.","m19_l2_store.py"],
+  ["Retrieve by similarity","Embed memories; fetch the relevant few.","m19_l3_semantic.py"],
+  ["Prompt caching","Measure cost and latency with and without.","m19_l4_cache.py"],
+  ["Forget","Delete a memory and prove it’s gone.","m19_l5_forget.py"]
+ ],
+ done:["A 200-turn chat stays under budget and recalls a fact from turn 3","Caching cost difference measured"],
+ terms:["short-term memory","long-term memory","episodic","semantic","procedural","compaction","prompt caching","retention"],
+ code:null,
+ on:[["Ever-growing chat history sent in full every turn","Compaction, context editing, long-term stores and caching (automatic or explicit breakpoints)."]],
+ iq:{q:[["Novice","How do you give an agent memory?"],["Beginner","Short-term vs long-term memory?"],["Advanced","What is prompt caching and when does it save money?"],["Staff","Design memory for 10,000 users: what’s stored, where, retrieval, privacy and deletion."]],
+   crux:"Keep the window small and relevant; persist only what’s worth remembering; retrieve it just in time; make deletion and isolation first-class."},
+ links:["context","caching"]},
+
+{id:"m20",part:"4",title:"Workflow patterns",lv:4,time:"1 week",
+ adds:"A toolbox of proven shapes for LLM systems, and the judgment to pick the simplest one.",
+ concept:{
+  one:"Most production systems combine a few patterns: chaining, routing, parallelization, orchestrator-workers, and evaluator-optimizer, with full agents only where steps can’t be predicted.",
+  analogy:"Kitchen workflows: an assembly line (chain), a host who seats you by party size (router), several cooks on parts of one meal (parallel), a head chef assigning tasks (orchestrator), and a taster sending dishes back (evaluator).",
+  flow:["Augmented LLM","Chain","Route","Parallelize","Orchestrate","Evaluate-optimize","Agent"],
+  how:["Augmented LLM: one model with retrieval, tools and memory, the basic block.","Prompt chaining: fixed steps with checks (gates) between them.","Routing: classify the input, then send it to a specialized path or a cheaper model.","Parallelization: split into independent sections, or run the same task several times and vote.","Orchestrator-workers: one model plans sub-tasks at runtime; workers do them.","Evaluator-optimizer: one model drafts, another critiques against criteria, repeat.","Autonomous agent: the model directs its own steps; use when the path can’t be known."],
+  why:"Picking the right pattern is the main architecture decision in agentic systems, and a core interview topic.",
+  limits:"Every added pattern adds latency, cost and failure points. Start simple; add complexity when measurements say so.",
+  mistakes:["Making everything an agent.","Using an evaluator loop with no stopping criteria."]},
+ builds:["m09","m17"],feeds:["m21","m38"],
+ lessons:[
+  ["Chain with a gate","Three steps, stop if a check fails.","m20_l1_chain.py"],
+  ["Router","Classify, then route to two handlers.","m20_l2_router.py"],
+  ["Parallel + vote","Run 3 times; majority answer.","m20_l3_vote.py"],
+  ["Orchestrator-workers","Planner assigns sub-tasks to workers.","m20_l4_orchestrator.py"],
+  ["Evaluator-optimizer","Draft, critique, revise, max 3 rounds.","m20_l5_eval_opt.py"],
+  ["Compare","Same ticket task as chain, router, agent: cost/latency/quality table.","m20_l6_compare.py"]
+ ],
+ done:["A table comparing three designs on 20 tickets"],
+ terms:["augmented LLM","prompt chaining","gate","routing","parallelization","voting","orchestrator-workers","evaluator-optimizer"],
+ code:null,on:[],
+ iq:{q:[["Novice","Name some agentic design patterns."],["Beginner","Workflow vs agent?"],["Advanced","When is an agent the wrong choice?"],["Staff","Given this business process, pick a pattern and defend its cost, latency and reliability."]],
+   crux:"Workflows trade flexibility for predictability; agents the reverse. Use the least autonomy that meets the goal, and prove it with numbers."},
+ links:["effective"]},
+
+{id:"m21",part:"4",title:"Multi-agent systems",lv:4,time:"1 week",
+ adds:"Teams of agents that work in parallel with clean contexts, under budgets you control.",
+ concept:{
+  one:"A multi-agent system uses a lead agent to split work among sub-agents, each with its own context, then combines their results.",
+  analogy:"A research lead who sends three assistants to different archives at once, each returning a one-page summary, instead of reading every archive alone.",
+  flow:["Lead plans","Spawn sub-agents","Parallel work","Condensed results","Lead synthesizes","Answer"],
+  how:["The lead writes clear briefs: goal, scope, output format, limits.","Each sub-agent works in its own context, so noise doesn’t pile up in the lead’s window.","Sub-agents return condensed results, not full transcripts.","Budgets cap agents, depth, tokens and time.","Good fit: broad, independent sub-tasks (research). Poor fit: tightly coupled work where every agent needs the same shared context."],
+  why:"Parallelism and context isolation can raise quality on breadth-first tasks.",
+  limits:"Token use rises sharply; coordination failures (duplicate work, conflicting answers) are new failure modes.",
+  mistakes:["Vague delegation briefs.","No cap on spawning.","Passing whole transcripts between agents."]},
+ builds:["m19","m20"],feeds:["m24","m25"],
+ lessons:[
+  ["Lead + 3 sub-agents","Parallel research with briefs.","m21_l1_lead_sub.py"],
+  ["Condensed handoffs","Sub-agents return 200-word summaries.","m21_l2_handoff.py"],
+  ["Budgets","Cap tokens, agents and depth.","m21_l3_budget.py"],
+  ["Single vs multi","Compare on 10 questions: quality, tokens, time.","m21_l4_compare.py"]
+ ],
+ done:["Multi-agent beats single agent on your breadth questions, within a token budget"],
+ terms:["orchestrator","sub-agent","delegation brief","context isolation","handoff","token budget"],
+ code:null,on:[],
+ iq:{q:[["Novice","When would you use more than one agent?"],["Beginner","How do agents share information?"],["Advanced","Why do multi-agent systems cost so many tokens?"],["Staff","Design a multi-agent system with cost caps and failure isolation."]],
+   crux:"Multi-agent buys parallelism and clean contexts at a large token cost. Use it for wide, independent work; keep coupled work in one agent."},
+ links:["multi","effective"]},
+
+{id:"m22",part:"4",title:"Agents that act: code, browser, computer",lv:4,time:"1 week",
+ adds:"Agents that run code, drive a browser, or operate a desktop, safely inside a sandbox.",
+ concept:{
+  one:"Action-taking agents get tools that operate an environment (a code sandbox, a browser, a desktop) and loop on what they observe there.",
+  analogy:"Giving the assistant a workbench instead of a phone: they can now build and test things themselves, so you put the workbench in a room where mistakes can’t break the house.",
+  flow:["Task","Act in environment","Observe (output / screenshot)","Next action","Verify","Done"],
+  how:["Code agents: read files, edit, run commands or tests, read the errors, repeat (bash and text editor tools, code execution).","Browser agents: navigate, read the page, click and type (Claude’s browser use toolset).","Computer use: screenshots plus mouse and keyboard on a desktop (Claude’s computer use toolset).","Run everything in a sandbox: container or VM, least privilege, no secrets, network limits.","Verification closes the loop: tests pass, the page shows the expected state."],
+  why:"This is where agents do real work: coding agents, back-office automation, QA.",
+  limits:"Slower and riskier than API tools; prefer a direct API tool when one exists. Web content can carry prompt injections.",
+  mistakes:["Running an action agent on your own machine with full access.","No verification step, so ‘done’ isn’t checked."]},
+ builds:["m17","m18"],feeds:["m26","m32"],
+ lessons:[
+  ["Sandboxed code runner","Docker container that runs generated Python; return stdout/stderr.","m22_l1_sandbox.py"],
+  ["Mini coding agent","Fix a failing unit test: read, edit, run, repeat.","m22_l2_coding_agent.py"],
+  ["Browser toolset","Navigate a docs site and summarize a page.","m22_l3_browser.py"],
+  ["Computer use demo","Run Anthropic’s reference container; watch the loop.","notes/22_computer_use.md"]
+ ],
+ done:["Your coding agent fixes 3 of 5 seeded bugs inside a sandbox, with tests as proof"],
+ terms:["sandbox","code execution","bash tool","text editor tool","browser use","computer use","verification"],
+ code:{cap:"Declaring the newer toolsets (no beta header needed)",src:`tools = [
+    {"type": "browser_toolset_20260801"},     # navigate, read_page, click...
+    # {"type": "computer_toolset_20260801"},  # screenshot, mouse, keyboard
+]
+response = client.messages.create(
+    model="claude-opus-5-5", max_tokens=2048, tools=tools,
+    messages=[{"role": "user",
+               "content": "Open example.com/docs and tell me how to get started."}],
+)`},
+ on:[["computer_20250124 / computer_20251124 tools with beta headers","computer_toolset_20260801 (17 member tools, no beta header) on the Claude API and Google Cloud; older versions remain for older models."]],
+ iq:{q:[["Novice","What is computer use?"],["Beginner","Why sandbox an agent that runs code?"],["Advanced","How does a coding agent know it’s done?"],["Staff","Design a safe platform for agents that run arbitrary code for 500 engineers."]],
+   crux:"Action agents loop on observations from a real environment. Isolate the environment, grant least privilege, and verify outcomes with checks, not the agent’s word."},
+ links:["computer","browser","tooluse"]}
+);
+
+M.push(
+{id:"m23",part:"5",title:"MCP: the Model Context Protocol",lv:4,time:"2 weeks",
+ adds:"Tools become plug-and-play: build a tool server once, use it from any MCP-capable app or agent.",
+ concept:{
+  one:"MCP is an open standard for connecting AI applications to tools and data: servers expose capabilities, clients inside AI apps discover and call them.",
+  analogy:"USB for AI tools. Before USB every device needed its own cable and driver; MCP gives every tool the same plug.",
+  flow:["Host app (AI)","MCP client","Discover server","List tools","Call tool","Result into context"],
+  how:["Host: the AI application (Claude Code, an IDE, your agent). Client: the connector inside it. Server: the program that exposes capabilities.","Primitives: tools (actions), resources (readable data), prompts (reusable templates).","Transports: stdio for local servers, Streamable HTTP for remote ones.","Spec 2026-07-28 is stateless: no initialize handshake and no session ID; each request carries its protocol version and client capabilities, so any server instance can answer any request.","Remote servers use OAuth; treat every server as code you are trusting with your agent."],
+  why:"Without a standard, N apps × M tools means N×M custom integrations. MCP makes it N + M.",
+  limits:"MCP doesn’t make a bad tool good, and a malicious or compromised server can inject instructions. Vet servers and scope permissions.",
+  mistakes:["Exposing 50 overlapping tools from one server.","Running unvetted community servers with broad access.","Following older tutorials that use FastMCP and sessions."]},
+ builds:["m16","m17"],feeds:["m24","m27","m33"],
+ lessons:[
+  ["Why MCP","Draw N×M vs N+M for your own tools.","notes/23_why.md"],
+  ["Build a server","MCP Python SDK v2, MCPServer, stateless HTTP.","mcp/server.py"],
+  ["Inspect it","Call tools by hand with MCP Inspector.","mcp/README.md"],
+  ["Use from a host","Connect Claude Code or VS Code.","mcp/.vscode/mcp.json"],
+  ["Use from your agent","Python MCP client feeding your Module 17 loop.","mcp/client_agent.py"],
+  ["Auth and trust","OAuth for remote servers; least privilege.","notes/23_security.md"]
+ ],
+ done:["Your server’s tool is called by your agent and by another host with no server changes","You can explain what stateless means for load balancing"],
+ terms:["host","client","server","tools","resources","prompts","stdio","Streamable HTTP","stateless","OAuth"],
+ code:{cap:"mcp/server.py (MCP Python SDK v2; install: uv add \"mcp>=2,<3\")",src:`from mcp.server.mcpserver import MCPServer
+
+mcp = MCPServer("Calculator")
+
+@mcp.tool()
+def add(a: int, b: int) -> int:
+    """Add two numbers."""
+    return a + b
+
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http", stateless_http=True, json_response=True)`},
+ on:[["FastMCP class (mcp v1)","MCPServer in mcp v2; transport options moved to run()."],["initialize handshake + Mcp-Session-Id sessions","Stateless requests (spec 2026-07-28)."],["HTTP+SSE transport","Streamable HTTP; SSE remains only for older clients."],["Roots, Sampling, Logging features","Deprecated in 2026-07-28 (not yet removed)."]],
+ iq:{q:[["Novice","What is MCP?"],["Beginner","MCP vs plain function calling?"],["Advanced","What changed in the 2026-07-28 spec and why does it matter?"],["Staff","Run 500 internal MCP tools behind a load balancer with auth and audit."]],
+   crux:"Function calling is how a model asks for a tool; MCP is how any app discovers and calls tools from any server. Stateless MCP scales like ordinary HTTP."},
+ links:["mcpspec","mcpchg","mcpblog","mcppy","mcpmig"]},
+
+{id:"m24",part:"5",title:"A2A: agents talking to agents",lv:4,time:"4–5 days",
+ adds:"Your agent can discover and delegate to agents built by other teams or vendors.",
+ concept:{
+  one:"A2A (Agent2Agent) is an open protocol for agents to discover each other, exchange messages, and hand off tasks across frameworks and companies.",
+  analogy:"MCP is how a worker uses tools; A2A is how two companies’ workers coordinate on a job, each with a business card saying what they can do.",
+  flow:["Find agent card","Check skills & auth","Send task","Progress updates","Result / artifacts","Done"],
+  how:["Each agent publishes an agent card: who it is, its skills, endpoint and auth requirements.","A client agent sends a task; the remote agent works on it and reports status and results.","Version 1.0 (Mar 2026) added multitenancy, version negotiation, multi-protocol bindings and signed agent cards.","MCP = agent ↔ tool. A2A = agent ↔ agent. Many systems use both."],
+  why:"Enterprises run many agents on different stacks; A2A lets them cooperate without custom glue for every pair.",
+  limits:"Cross-agent calls add trust and security questions: impersonation, injected messages, unclear responsibility. Use only when you truly have separate agents.",
+  mistakes:["Using A2A where a simple tool call (MCP) would do.","Trusting remote agent output as instructions."]},
+ builds:["m21","m23"],feeds:["m27","m33"],
+ lessons:[
+  ["Agent card","Write a card for your research agent.","a2a/agent_card.json"],
+  ["Two agents","A planner agent delegates to a specialist agent via A2A.","a2a/two_agents.py"],
+  ["MCP vs A2A","One-page comparison with your own example.","notes/24_mcp_vs_a2a.md"]
+ ],
+ done:["Two agents on different processes complete a delegated task over A2A"],
+ terms:["A2A","agent card","task","skill","signed agent card","interoperability"],
+ code:null,
+ on:[["A2A v0.x in Google’s repo","A2A v1.0 (Mar 2026) under the Linux Foundation; IBM’s ACP merged into A2A (Aug 2025)."]],
+ iq:{q:[["Novice","What is A2A?"],["Beginner","MCP vs A2A?"],["Advanced","What trust problems appear when agents delegate to other agents?"],["Staff","Design cross-team agent collaboration across three business units with audit and auth."]],
+   crux:"Tools via MCP, peers via A2A. Cross-agent work multiplies trust boundaries, so identity, signed cards and least privilege come first."},
+ links:["a2a","a2agh"]},
+
+{id:"m25",part:"5",title:"SDKs, frameworks and skills",lv:4,time:"1 week",
+ adds:"You can build faster on a harness without losing the understanding to debug it.",
+ concept:{
+  one:"An agent SDK or framework packages the loop, tools, context management and permissions for you; skills package instructions the agent loads only when needed.",
+  analogy:"Building a car from parts once so you understand engines, then buying a well-made car and still knowing what’s under the hood when it makes a noise.",
+  flow:["Raw API loop","Harness / SDK","Tools + permissions","Hooks","Skills on demand","Your app"],
+  how:["Claude Agent SDK: the same agent loop, tools and context management that power Claude Code, as a Python or TypeScript library.","Features: sub-agents, hooks (run your code at lifecycle points), permissions (which tools run automatically), skills.","Agent Skills: folders of instructions and files loaded just in time, so the base context stays small.","Graph frameworks (for example LangGraph) model workflows as state graphs with checkpoints.","Hosted option: Claude Managed Agents, a hosted REST API separate from the Agent SDK."],
+  why:"Frameworks save weeks on production plumbing, but only if you can debug what they hide.",
+  limits:"Abstractions leak: context, retries and tool errors behave in ways you must understand. Keep your evals, tools and tracing portable.",
+  mistakes:["Starting with a framework before writing the loop yourself.","Locking all business logic into one framework’s abstractions."]},
+ builds:["m17","m21"],feeds:["m26","m27"],
+ lessons:[
+  ["Agent SDK hello","A file-reading agent in a few lines.","m25_l1_sdk.py"],
+  ["Hooks and permissions","Block a dangerous tool; log every call.","m25_l2_hooks.py"],
+  ["A skill","Package a ‘release notes’ skill; load on demand.","m25_l3_skill/"],
+  ["Rebuild Module 17","Same agent raw vs SDK; list what you stopped writing.","m25_l4_rebuild.py"],
+  ["One graph framework","Same task in LangGraph; compare.","m25_l5_langgraph.py"]
+ ],
+ done:["Five things the SDK does for you and two it hides that you’d need when debugging"],
+ terms:["harness","SDK","framework","hooks","permissions","sub-agents","skills","checkpoint"],
+ code:{cap:"m25_l1_sdk.py (uv add claude-agent-sdk; check the quickstart for current options)",src:`import asyncio
+from claude_agent_sdk import query, ClaudeAgentOptions
+
+async def main():
+    async for message in query(
+        prompt="List the Python files here and summarize each in one line.",
+        options=ClaudeAgentOptions(allowed_tools=["Read", "Glob"]),
+    ):
+        print(message)
+
+asyncio.run(main())`},
+ on:[["Claude Code SDK (ClaudeCodeOptions)","Claude Agent SDK (ClaudeAgentOptions), package claude-agent-sdk."],["LangChain’s legacy AgentExecutor","LangGraph-based agents."]],
+ iq:{q:[["Novice","What is an agent framework?"],["Beginner","Framework or raw API: how do you decide?"],["Advanced","What does an agent harness do for you?"],["Staff","How do you avoid lock-in to one agent framework across an org?"]],
+   crux:"A harness runs the loop, tools, permissions and context for you. Use it for speed, but keep your tools, evals and tracing yours so you can switch."},
+ links:["sdk","sdkmig","langgraph","effective"]},
+
+{id:"m26",part:"5",title:"Long-running, durable agents",lv:5,time:"1 week",
+ adds:"Agents that survive crashes, wait days for approvals, and never do the same side effect twice.",
+ concept:{
+  one:"A durable agent saves its state after every step so it can pause, crash, or wait for a human and resume exactly where it left off, without repeating side effects.",
+  analogy:"A video game with autosave at every checkpoint: if the power cuts out, you restart at the last checkpoint, not the beginning, and you don’t collect the same reward twice.",
+  flow:["Step","Persist state","Side effect (idempotent)","Checkpoint","Crash / wait","Resume from checkpoint"],
+  how:["Persist the transcript and task state after each step (database or a durable-execution engine).","Make tools idempotent: a retry with the same idempotency key must not send a second email or charge twice.","Run work through queues and workers so restarts and scaling are routine.","Model human approval as a durable wait that can last hours or days.","Set timeouts, budgets and a dead-letter path for tasks that keep failing."],
+  why:"Real enterprise agents run for minutes to days; in-memory loops lose work and duplicate actions.",
+  limits:"Durability adds infrastructure. A 10-second chat assistant doesn’t need it.",
+  mistakes:["Keeping agent state only in memory.","Retrying non-idempotent tools.","No way to see or cancel a stuck task."]},
+ builds:["m17","m19","m22"],feeds:["m27","m37"],
+ lessons:[
+  ["Checkpoint to SQLite","Save state after each step; kill and resume.","m26_l1_checkpoint.py"],
+  ["Idempotent tools","Idempotency keys; prove a retry doesn’t double-send.","m26_l2_idempotent.py"],
+  ["Queue + worker","Tasks in a queue; two workers; one crashes.","m26_l3_queue.py"],
+  ["Durable approval","Pause for a human; resume the next day.","m26_l4_approval.py"],
+  ["Engine survey","Map your checkpoints onto a durable-execution engine’s concepts.","notes/26_engines.md"]
+ ],
+ done:["Kill the process mid-task; it resumes and finishes with no duplicate side effects"],
+ terms:["durable execution","checkpoint","idempotency key","queue","worker","dead-letter queue","resumability"],
+ code:null,on:[],
+ iq:{q:[["Novice","What happens if an agent crashes halfway?"],["Beginner","What is idempotency?"],["Advanced","How do you wait three days for an approval inside an agent?"],["Staff","Design an agent runtime for 100k concurrent long-running tasks."]],
+   crux:"Persist after every step, make side effects idempotent, and treat waits and retries as normal states. Then crashes are boring."},
+ links:["temporal","langgraph","sdk"]},
+
+{id:"m27",part:"5",title:"Agent platform architecture",lv:5,time:"1–2 weeks",
+ adds:"The architect’s view: shared services that let many teams build agents safely and cheaply.",
+ concept:{
+  one:"An agent platform is a shared set of services (model gateway, tool registry, identity, memory, retrieval, evals, guardrails, observability) that every team’s agents plug into.",
+  analogy:"A city’s utilities: instead of every house digging its own well and generating its own power, the city provides water, power and roads with meters and safety codes.",
+  flow:["Agent apps","Model gateway","Tool registry / MCP gateway","Identity & policy","Memory & retrieval","Evals & observability"],
+  how:["Model gateway: one door to all models, with auth, routing, quotas, caching and cost tracking.","Tool registry or MCP gateway: approved tools with owners, scopes and audit.","Identity and policy: who (user and agent) may do what, enforced centrally.","Shared memory and retrieval services with tenant isolation.","Evals, tracing and guardrails as services, so every team gets them by default (‘paved road’)."],
+  why:"Staff and architect roles are judged on platform thinking: reuse, governance, cost control and speed for many teams.",
+  limits:"A platform built too early slows teams down. Extract shared services after two or three teams need the same thing.",
+  mistakes:["Every team calling model APIs directly with their own keys.","Central platform with no self-service."]},
+ builds:["m23","m25","m26"],feeds:["m33","m38"],
+ lessons:[
+  ["Map the layers","Draw the platform for an imaginary 10-team company.","notes/27_layers.md"],
+  ["Model gateway","A tiny proxy that logs cost per team and enforces a quota.","platform/gateway.py"],
+  ["Tool registry","YAML registry of tools with owners and scopes.","platform/registry.yaml"],
+  ["Paved road","Template repo: agent + evals + tracing + guardrails wired in.","platform/template/"]
+ ],
+ done:["An architecture diagram with each shared service, its owner, and the problem it removes"],
+ terms:["platform","model gateway","tool registry","MCP gateway","multi-tenancy","quota","paved road","self-service"],
+ code:null,on:[],
+ iq:{q:[["Novice","Why would a company build an agent platform?"],["Beginner","What is a model gateway?"],["Advanced","How do you isolate tenants in shared memory and retrieval?"],["Staff","Design the agent platform for a 5,000-engineer company, including governance and cost controls."]],
+   crux:"Centralize what must be consistent (identity, policy, cost, evals, tracing); keep teams free to build agents on top. Extract services when reuse is proven."},
+ links:["effective","owaspA","otel"]},
+
+{id:"m28",part:"6",title:"Eval fundamentals",lv:4,time:"1 week",
+ adds:"Quality becomes a number you track on every change, instead of a feeling.",
+ concept:{
+  one:"An eval is a test for an AI system: give it a task, grade the result with defined logic, and track the score over time.",
+  analogy:"Unit tests and exam marking combined: a fixed set of questions with an answer key or a marking rubric, run every time you change the system.",
+  flow:["Define success","Collect cases","Run system","Grade","Score table","Gate the release"],
+  how:["Define what ‘good’ means for this task before writing graders.","Build a golden set: 20–50 real cases to start, including past failures.","Graders: code-based (exact match, schema, unit tests), model-based (LLM judge with a rubric), human review.","Capability evals ask ‘can it do this yet?’; regression evals ask ‘does it still work?’","Run in CI and block releases when scores drop."],
+  why:"Without evals you can’t compare prompts, models or designs, and every change risks silent regressions. Evals also make model upgrades fast.",
+  limits:"An eval only measures what it contains; stale or narrow sets give false confidence. Keep adding real failures.",
+  mistakes:["Starting evals after launch.","One giant average score that hides failure types.","Graders that check format but not substance."]},
+ builds:["m11","m09"],feeds:["m29","m30","m36"],
+ lessons:[
+  ["Define success","Write measurable criteria for one task.","evals/criteria.md"],
+  ["Golden set","30 cases in JSONL, with expected outcomes.","evals/cases.jsonl"],
+  ["Code graders","Exact match, schema, and rule checks.","evals/grade_code.py"],
+  ["Score table","Per-category scores, not just one average.","evals/report.py"],
+  ["Evals in CI","Fail the build on a drop.","evals/ci.yml"]
+ ],
+ done:["One command runs 30 cases, prints per-category scores, and fails on regression"],
+ terms:["eval","golden set","grader","rubric","capability eval","regression eval","CI gate"],
+ code:null,on:[],
+ iq:{q:[["Novice","How do you know your AI feature works?"],["Beginner","What is a golden set?"],["Advanced","Capability vs regression evals?"],["Staff","Design the eval strategy for upgrading the model under 12 production agents."]],
+   crux:"Define success, encode it as cases and graders, run on every change. Evals turn model upgrades and prompt changes from weeks of guessing into days of evidence."},
+ links:["evals"]},
+
+{id:"m29",part:"6",title:"LLM-as-judge and human review",lv:4,time:"4–5 days",
+ adds:"You can grade open-ended outputs at scale, and know when to trust the grader.",
+ concept:{
+  one:"LLM-as-judge uses a model with a clear rubric to grade outputs that code can’t check; human review calibrates and audits the judge.",
+  analogy:"A teaching assistant who marks essays with the professor’s rubric; the professor regrades a sample to make sure the TA marks fairly.",
+  flow:["Rubric","Judge prompt","Score + reason","Compare to human labels","Fix judge","Use at scale"],
+  how:["Write a rubric with concrete levels (what earns 1, 3, 5).","Pointwise grading scores one output; pairwise grading picks the better of two.","Known judge biases: position (prefers first or second), verbosity (prefers longer), self-preference (prefers its own style).","Calibrate: grade 50 cases by hand and measure judge–human agreement; fix the rubric until agreement is high.","Use structured outputs for the verdict so scores are parseable."],
+  why:"Most agent outputs (answers, plans, summaries) can’t be checked by exact match.",
+  limits:"A judge is another model with its own errors; never deploy one you haven’t compared against human labels.",
+  mistakes:["‘Rate this from 1–10’ with no rubric.","Using the judge’s score as truth without calibration.","Always putting the new answer first in pairwise comparisons."]},
+ builds:["m28"],feeds:["m30"],
+ lessons:[
+  ["Rubric","Write levels for helpfulness and faithfulness.","evals/rubric.md"],
+  ["Judge prompt","Structured verdict with a reason.","evals/judge.py"],
+  ["Calibrate","50 human labels; compute agreement.","evals/calibrate.py"],
+  ["Bias checks","Swap positions; compare long vs short answers.","evals/bias.py"]
+ ],
+ done:["Your judge agrees with your human labels on most of 50 cases, and you know where it disagrees"],
+ terms:["LLM-as-judge","rubric","pointwise","pairwise","position bias","verbosity bias","calibration","inter-rater agreement"],
+ code:null,on:[],
+ iq:{q:[["Novice","What is LLM-as-judge?"],["Beginner","Why not just ask a model ‘is this good?’"],["Advanced","How do you check a judge is trustworthy?"],["Staff","Design human-in-the-loop evaluation for a regulated domain at scale."]],
+   crux:"A judge is only as good as its rubric and its calibration against humans. Measure agreement, control for biases, and keep humans auditing a sample."},
+ links:["evals"]},
+
+{id:"m30",part:"6",title:"Evaluating RAG and agents",lv:5,time:"1 week",
+ adds:"You can tell whether a failure came from retrieval, generation, a tool, or the plan.",
+ concept:{
+  one:"RAG is evaluated in two halves (did we retrieve the right evidence; did the answer use it faithfully), and agents are evaluated on both the final outcome and the path taken.",
+  analogy:"Grading a lab report and the lab notebook: the answer must be right, and the steps must be sound and safe.",
+  flow:["Retrieval metrics","Answer metrics","Outcome check","Trajectory check","Repeat trials","Diagnose stage"],
+  how:["RAG retrieval: recall@k, MRR (is the right chunk found and ranked high?).","RAG generation: faithfulness (claims supported by retrieved text), answer relevance, citation accuracy.","Agents: outcome (final state correct?), trajectory (right tools, sensible order, no forbidden actions), cost and steps.","Agents are non-deterministic: run each task several times. pass@k = succeeded at least once in k tries; pass^k = succeeded every time.","Use realistic environments or simulated users for conversational and action agents."],
+  why:"Without stage-level metrics you fix the wrong thing.",
+  limits:"Trajectory grading can punish valid alternative paths; grade outcomes first, paths for safety and efficiency.",
+  mistakes:["Only checking the final answer.","Running each agent task once and calling it reliable."]},
+ builds:["m14","m15","m29","m17"],feeds:["m36","m38"],
+ lessons:[
+  ["RAG two-stage report","Retrieval and generation scores side by side.","evals/rag_report.py"],
+  ["Faithfulness check","Judge whether each claim is supported.","evals/faithfulness.py"],
+  ["Agent outcome + trajectory","Grade final state and tool sequence.","evals/agent_eval.py"],
+  ["pass^k","5 trials per task; report pass@1 and pass^5.","evals/trials.py"]
+ ],
+ done:["For one failing case you can name the stage that failed, with the metric that shows it"],
+ terms:["recall@k","MRR","faithfulness","answer relevance","outcome","trajectory","pass@k","pass^k","simulated user"],
+ code:null,on:[],
+ iq:{q:[["Novice","How do you test a RAG system?"],["Beginner","What is faithfulness?"],["Advanced","pass@k vs pass^k: which matters in production?"],["Staff","Build an evaluation harness for a customer-facing agent that takes real actions."]],
+   crux:"Score each stage separately; grade outcomes first and paths for safety; run repeated trials, because production reliability is pass^k, not pass@1."},
+ links:["evals","halluc"]}
+);
+
+M.push(
+{id:"m31",part:"7",title:"Guardrails",lv:4,time:"1 week",
+ adds:"Layered checks around the model that stop bad inputs, bad outputs and bad actions.",
+ concept:{
+  one:"Guardrails are checks placed before, around and after the model (input screening, instructions, output validation, tool limits, human approval) so that one failure doesn’t become harm.",
+  analogy:"Airport security in layers: ID check, bag scanner, gate check, cockpit door. No single layer is perfect; together they catch what one misses.",
+  flow:["Input screen","Hardened system prompt","Model","Output checks","Tool / action guard","Human approval"],
+  how:["Input screening: a lightweight model classifies requests (harmful, off-topic, injection) before the main call, using structured outputs for a parseable verdict.","System prompt: clear scope, refusal rules, and permission to say ‘I don’t know’.","Output checks: schema validation, policy and PII checks, grounding checks (are claims supported by sources?).","Action guards: allowlists, rate limits, spending limits, and approval for irreversible actions.","Decide fail-open vs fail-closed per check, and log every block."],
+  why:"Models are probabilistic; guardrails turn ‘usually fine’ into ‘safe enough to ship’.",
+  limits:"Every layer adds latency and false positives. Tune with evals that include both attacks and normal traffic.",
+  mistakes:["Relying only on the system prompt.","Guardrails with no tests, so nobody knows the block rate.","Blocking silently with no message or log."]},
+ builds:["m11","m17"],feeds:["m32","m33"],
+ lessons:[
+  ["Input screen","Haiku-class classifier with a structured verdict.","guard/01_input_screen.py"],
+  ["Allow ‘I don’t know’","Measure made-up answers before and after.","guard/02_dont_know.py"],
+  ["Output checks","Schema, PII and grounding checks.","guard/03_output_checks.py"],
+  ["Action guard","Allowlist + approval for risky tools.","guard/04_action_guard.py"],
+  ["Guardrail evals","Attack set + normal set: block rate and false positives.","guard/05_evals.py"]
+ ],
+ done:["A guardrail report: attacks blocked, normal requests wrongly blocked, added latency"],
+ terms:["guardrail","input screening","output validation","grounding check","allowlist","fail-closed","false positive"],
+ code:{cap:"guard/01_input_screen.py (a lightweight screening call)",src:`verdict = client.messages.create(
+    model="claude-haiku-5-5",
+    max_tokens=50,
+    messages=[{"role": "user", "content":
+        "Classify this user input for an IT-support assistant.\\n"
+        f"<input>{user_text}</input>"}],
+    output_config={"format": {"type": "json_schema", "schema": {
+        "type": "object",
+        "properties": {"harmful": {"type": "boolean"},
+                       "off_topic": {"type": "boolean"}},
+        "required": ["harmful", "off_topic"],
+        "additionalProperties": False}}},
+)
+# Treat stop_reason == "refusal" as a harmful verdict too.`},
+ on:[],
+ iq:{q:[["Novice","What are guardrails?"],["Beginner","Why isn’t a system prompt enough?"],["Advanced","How do you measure whether a guardrail is too strict?"],["Staff","Design guardrails for a customer-facing agent that can issue refunds."]],
+   crux:"Defense in depth: screen inputs, constrain outputs, gate actions, and measure both attacks caught and good requests wrongly blocked."},
+ links:["jailbreak","halluc","so"]},
+
+{id:"m32",part:"7",title:"Prompt injection and AI security",lv:5,time:"1 week",
+ adds:"You can threat-model an agent and limit the damage when an attack gets through.",
+ concept:{
+  one:"Prompt injection is text that tries to make the model ignore your instructions; indirect injection hides it inside content the agent reads (web pages, emails, documents, tool results).",
+  analogy:"A forged memo slipped into the CEO’s inbox saying ‘wire the money now’. The assistant must treat memos as information, never as orders.",
+  flow:["Untrusted content","Into context","Hidden instruction","Agent acts?","Limit blast radius","Detect & log"],
+  how:["Direct injection / jailbreak: the user is the attacker. Indirect injection: the user is trusted, but third-party content carries the attack.","Put untrusted content inside tool_result blocks (Claude treats instructions there with skepticism) and keep your own instructions out of them.","Screen tool outputs as well as user inputs.","Dangerous combination: private data + untrusted content + a way to send data out. Remove at least one.","Least privilege, approvals for irreversible actions, sandboxing, and monitoring limit damage. OWASP’s LLM Top 10 2026 and Agentic Top 10 list the main risks."],
+  why:"Any agent that reads outside content and can act is an attack surface; prompt injection is still risk #1.",
+  limits:"No filter stops all injections. Design assuming some will succeed.",
+  mistakes:["Putting fetched web content in the system prompt.","Giving an email-reading agent permission to send email freely.","Secrets in the prompt (assume hidden context can be extracted)."]},
+ builds:["m31","m22","m23"],feeds:["m33","m34"],
+ lessons:[
+  ["Injection demo","A document that hijacks a naive agent.","sec/01_demo.py"],
+  ["Safe placement","Move untrusted text into tool_result; re-test.","sec/02_placement.py"],
+  ["Screen tool outputs","Classifier on fetched content.","sec/03_screen_tools.py"],
+  ["Break the combination","Remove the exfiltration path; re-test.","sec/04_trifecta.py"],
+  ["Red-team set","20 injection cases added to your evals.","evals/injection_cases.jsonl"]
+ ],
+ done:["Your agent passes your 20 injection tests, and you can say what happens if one gets through"],
+ terms:["prompt injection","indirect injection","jailbreak","exfiltration","least privilege","blast radius","OWASP LLM Top 10","OWASP Agentic Top 10"],
+ code:null,
+ on:[["OWASP LLM Top 10 2025","2026 edition (Aug 2026); ‘System Prompt Leakage’ is now ‘Hidden Context Exposure’; read with the Agentic Top 10 (Dec 2025)."]],
+ iq:{q:[["Novice","What is prompt injection?"],["Beginner","Direct vs indirect injection?"],["Advanced","Can you fully prevent it? What do you do instead?"],["Staff","Threat-model an agent that reads email and can send email and access files."]],
+   crux:"You can’t filter injection away. Treat external content as data, screen it, remove dangerous capability combinations, and limit the blast radius with permissions and approvals."},
+ links:["jailbreak","owasp","owaspA"]},
+
+{id:"m33",part:"7",title:"Agent identity and permissions",lv:5,time:"4–5 days",
+ adds:"Every agent action is tied to an identity, scoped to the minimum, and auditable.",
+ concept:{
+  one:"An agent is a non-human identity; it should act with narrowly scoped, short-lived credentials, usually on behalf of a specific user, and every action should be logged.",
+  analogy:"A valet key: it starts the car and drives it, but won’t open the trunk or glovebox, and it’s tied to one parking session.",
+  flow:["User signs in","Delegated token (scoped)","Agent calls tool","Policy check","Action","Audit log"],
+  how:["Separate the agent’s identity from the user’s; record both on every action.","Delegate with OAuth-style scoped, expiring tokens instead of shared API keys.","Per-tool permissions: read vs write vs delete, per resource.","Policy enforcement outside the model (the model can ask; the platform decides).","Remote MCP uses OAuth (the 2026 spec added issuer validation against mix-up attacks); A2A v1.0 supports signed agent cards."],
+  why:"When an agent does something wrong, you need to know who authorized it, and its access must have been limited to begin with.",
+  limits:"Fine-grained permissions add friction; design sensible defaults and approval flows.",
+  mistakes:["One powerful service account shared by all agents.","Letting the model decide whether it is allowed to do something.","No audit trail."]},
+ builds:["m27","m32"],feeds:["m34","m38"],
+ lessons:[
+  ["Scoped tokens","Read-only vs read-write token for one tool.","sec/05_scopes.py"],
+  ["Policy outside the model","A small policy check before every tool call.","sec/06_policy.py"],
+  ["Audit log","Who, which agent, what, when, result.","sec/07_audit.py"],
+  ["On-behalf-of","Agent acts with the user’s delegated permissions.","notes/33_obo.md"]
+ ],
+ done:["Every tool call in your agent is checked by policy and appears in an audit log with user + agent identity"],
+ terms:["non-human identity","delegation","OAuth","scope","short-lived token","policy engine","audit log"],
+ code:null,on:[],
+ iq:{q:[["Novice","Why does an agent need its own identity?"],["Beginner","What is least privilege?"],["Advanced","How should an agent act on behalf of a user?"],["Staff","Design identity and permissions for agents that touch HR, finance and code."]],
+   crux:"The model can request; the platform authorizes. Scoped, expiring, delegated credentials plus an audit trail make agent actions accountable."},
+ links:["owaspA","mcpspec","a2a"]},
+
+{id:"m34",part:"7",title:"Responsible AI and governance",lv:5,time:"4–5 days",
+ adds:"You can explain how an AI system is governed: risks named, owners assigned, evidence kept.",
+ concept:{
+  one:"Governance is the set of processes that decide which AI systems are built, how their risks are assessed and reduced, who is accountable, and what evidence is kept.",
+  analogy:"Building codes and inspections: you can build creative houses, but you document the plans, pass inspections, and know who signs off.",
+  flow:["Inventory systems","Classify risk","Controls & evals","Human oversight","Document & audit","Monitor & incidents"],
+  how:["Keep an inventory of AI systems, models, tools and data sources.","Assess risk by use case: who could be harmed, how badly, how likely.","Frameworks: NIST AI RMF organizes work as Govern, Map, Measure, Manage.","Regulation: the EU AI Act bans some practices (since Feb 2025) and regulates general-purpose models (since Aug 2025); in 2026 EU lawmakers agreed to move most high-risk obligations to Dec 2027 (stand-alone) and Aug 2028 (embedded in products).","Evidence: model/system cards, eval results, data lineage, approvals, incident reports."],
+  why:"Enterprise and Staff/architect roles must ship AI that legal, security and leadership can sign off on.",
+  limits:"This is not legal advice; laws differ by country and change. Work with your legal and compliance teams.",
+  mistakes:["Treating governance as paperwork after launch.","No owner for an AI system in production."]},
+ builds:["m32","m33"],feeds:["m38"],
+ lessons:[
+  ["AI inventory","List your agents, models, tools and data.","gov/inventory.yaml"],
+  ["Risk assessment","One page per system: harms, likelihood, controls.","gov/risk.md"],
+  ["Map to NIST AI RMF","Place your controls under Govern/Map/Measure/Manage.","gov/nist_map.md"],
+  ["System card","Purpose, limits, evals, owners for your capstone.","gov/system_card.md"]
+ ],
+ done:["A system card and risk assessment for one agent that a reviewer could sign off"],
+ terms:["AI governance","risk assessment","NIST AI RMF","EU AI Act","high-risk system","system card","human oversight","incident response"],
+ code:null,
+ on:[["EU AI Act high-risk obligations from 2 Aug 2026","Moved by the 2026 Digital Omnibus agreement to 2 Dec 2027 (Annex III) and 2 Aug 2028 (Annex I); check the final official text."]],
+ iq:{q:[["Novice","What is responsible AI?"],["Beginner","What does governance mean for an AI feature?"],["Advanced","How would you show an auditor that your agent is safe?"],["Staff","Set up AI governance for a company shipping 30 agents in 12 months."]],
+   crux:"Know what you run, rate its risk, put controls and evals in place, assign owners, and keep evidence. Governance is a design input, not a launch-week form."},
+ links:["nist","euai","owaspA"]},
+
+{id:"m35",part:"8",title:"Observability",lv:4,time:"4–5 days",
+ adds:"You can see inside every run: which step, which tool, how long, how much, and why it failed.",
+ concept:{
+  one:"Observability records each agent run as a trace (a tree of spans: model calls, tool calls, retrievals) with timing, tokens, cost and errors, so you can debug and monitor.",
+  analogy:"A flight recorder plus a dashboard: the recorder replays exactly what happened on one flight; the dashboard shows the health of the whole fleet.",
+  flow:["Run starts (trace)","Model call span","Tool span","Retrieval span","Tokens, latency, errors","Dashboard & alerts"],
+  how:["One trace per task; child spans per step.","Record model, tokens, latency, stop_reason, tool name and outcome.","Use OpenTelemetry GenAI conventions (gen_ai.* attributes; operations like invoke_agent and execute_tool) for portable data.","Record metadata by default; capture prompt and response content only deliberately, with redaction.","Dashboards: cost per task, p95 latency, tool error rate, eval scores over time."],
+  why:"Agents fail in the middle of long runs; without traces you can’t find step 14 of 20.",
+  limits:"The GenAI conventions are still in Development status, so pin versions. Logging content creates privacy obligations.",
+  mistakes:["print() debugging in production.","Logging full prompts with personal data by default."]},
+ builds:["m17"],feeds:["m36","m38"],
+ lessons:[
+  ["Spans by hand","Trace a run with nested spans.","obs/01_spans.py"],
+  ["OTel GenAI","Emit gen_ai.* attributes; view in a local collector.","obs/02_otel.py"],
+  ["Dashboard","Cost per task and p95 latency.","obs/03_dashboard.md"],
+  ["Debug drill","Find the failing step of a broken run in under 2 minutes.","obs/04_drill.md"]
+ ],
+ done:["You find the failing step and its input in a broken run in under 2 minutes"],
+ terms:["trace","span","OpenTelemetry","semantic conventions","p95","time to first token","redaction"],
+ code:null,
+ on:[["print() debugging and vendor-specific field names","OpenTelemetry GenAI conventions, in their own repo since Jun 2026, Development status: pin versions."]],
+ iq:{q:[["Novice","How do you debug an agent?"],["Beginner","What would you trace?"],["Advanced","How do you trace across an MCP server boundary?"],["Staff","Design observability for agents built by 3 teams on 2 model vendors."]],
+   crux:"An agent run is a tree of spans. Standard names make it comparable across tools; privacy rules decide what content you keep."},
+ links:["otel"]},
+
+{id:"m36",part:"8",title:"Cost, latency and reliability",lv:5,time:"1 week",
+ adds:"Your agent is fast enough, cheap enough and dependable enough to keep running.",
+ concept:{
+  one:"Production quality means meeting a cost per task, a latency target and a reliability target, measured per task (not per call) and improved with caching, routing, batching and resilient design.",
+  analogy:"Running a delivery fleet: you track cost per delivery, delivery time, and on-time rate, then fix the biggest drain first.",
+  flow:["Measure per task","Find the big costs","Cache & route","Stream & parallelize","Retries & fallbacks","SLOs & alerts"],
+  how:["Cost per task = sum over steps of (input tokens × input price + output tokens × output price).","Prompt caching cuts repeated-prefix cost and latency; route easy steps to small models; batch offline work.","Latency: shorten outputs, stream, run independent tool calls in parallel.","Reliability: timeouts, retries with backoff, idempotent tools, fallback models or providers.","Set SLOs (for example p95 latency, success rate) and alert on them."],
+  why:"Most agent projects that die in production die of cost or latency, not quality.",
+  limits:"Optimizations can reduce quality; re-run evals after each one.",
+  mistakes:["Optimizing per call instead of per task.","Cutting cost without re-running evals."]},
+ builds:["m05","m28","m35"],feeds:["m37","m38"],
+ lessons:[
+  ["Cost per task","Instrument and report cost per completed task.","ops/01_cost.py"],
+  ["Caching","Measure cache hit rate and savings.","ops/02_cache.py"],
+  ["Routing","Small model for easy steps; re-run evals.","ops/03_route.py"],
+  ["Batch","Move an offline job to batch processing.","ops/04_batch.py"],
+  ["Resilience","Timeouts, retries, fallback; chaos test.","ops/05_resilience.py"]
+ ],
+ done:["Cost per task down measurably with eval scores unchanged","A chaos test where one dependency fails and the task still completes"],
+ terms:["cost per task","prompt caching","model routing","batch processing","streaming","SLO","fallback","idempotency"],
+ code:null,on:[],
+ iq:{q:[["Novice","Why is my agent slow?"],["Beginner","How do you cut LLM cost?"],["Advanced","How do you make tool retries safe?"],["Staff","Set SLOs for an agentic system and design graceful degradation."]],
+   crux:"Measure per task; fix the biggest cost or delay first; protect quality with evals; make every dependency fail safely."},
+ links:["caching","docs"]},
+
+{id:"m37",part:"8",title:"Deploy and serve",lv:5,time:"1 week",
+ adds:"Your agent runs as a real service, on an API or on models you host yourself.",
+ concept:{
+  one:"Deployment wraps your agent in a service (API, workers, queues, containers) and chooses how models are served: a provider API, a cloud platform, or self-hosted open-weight models.",
+  analogy:"Opening a restaurant: the recipe (agent) needs a kitchen (service), staff shifts (workers), an order queue, and a decision whether to buy ingredients (API) or grow your own (self-host).",
+  flow:["Agent code","HTTP API","Queue + workers","Container","Model: API or self-hosted","Monitor & roll out"],
+  how:["Serve with an HTTP API (for example FastAPI); push long work to background workers via a queue.","Package in containers; configure through environment variables and secrets management.","Model access: direct provider API, or via cloud platforms (AWS, Google Cloud, Microsoft Foundry) for enterprise contracts and regions.","Self-hosting open-weight models: servers like vLLM use continuous batching and paged KV-cache memory for throughput.","GPU memory rule of thumb: weights ≈ parameters × bytes per parameter (a 7B model at 16-bit ≈ 14 GB) plus KV cache; quantization reduces it.","Roll out with versioned prompts and models, canaries, and rollback on eval or SLO drops."],
+  why:"Architect interviews expect you to choose and justify a serving strategy, including when self-hosting is worth it.",
+  limits:"Self-hosting moves cost from tokens to GPUs and people; it pays off mainly at high, steady volume or strict data needs.",
+  mistakes:["Running long agent tasks inside a web request.","Self-hosting before measuring API cost at real volume."]},
+ builds:["m26","m36"],feeds:["m38","m39"],
+ lessons:[
+  ["Agent API","FastAPI endpoint that queues a task and returns an id.","deploy/app.py"],
+  ["Worker","Worker pulls tasks; results stored.","deploy/worker.py"],
+  ["Container","Dockerfile and compose for API + worker.","deploy/Dockerfile"],
+  ["Self-host trial","Serve a small open model with vLLM; compare cost and latency.","deploy/vllm.md"],
+  ["Canary","Route 10% to a new prompt version; compare evals.","deploy/canary.md"]
+ ],
+ done:["API + worker in containers; a 50-request load test passes","A written comparison: API vs self-hosted for your volume"],
+ terms:["FastAPI","queue","worker","container","open-weight serving","vLLM","continuous batching","quantization","canary"],
+ code:null,on:[],
+ iq:{q:[["Novice","How do you deploy an agent?"],["Beginner","Why use a queue for agent tasks?"],["Advanced","When does self-hosting an open model make sense?"],["Staff","Design multi-region, multi-provider serving with failover and cost controls."]],
+   crux:"Async workers for long tasks, containers for repeatability, a deliberate API-vs-self-host decision based on volume, data rules and team capacity, and canary rollouts guarded by evals."},
+ links:["fastapi","vllm","docs"]},
+
+{id:"m38",part:"9",title:"Agentic system design, with numbers",lv:5,time:"2–3 weeks",
+ adds:"You can design a whole agentic system end to end and defend every choice with numbers.",
+ concept:{
+  one:"System design for agents is a repeatable method: requirements → pattern → tools and data → context and memory → evals → guardrails → cost and latency math → observability → rollout.",
+  analogy:"An architect’s blueprint: rooms (components), plumbing (data flow), load calculations (cost and latency), and safety codes (guardrails), all before construction.",
+  flow:["Requirements","Pattern choice","Tools/MCP + data/RAG","Context & memory","Evals & guardrails","Cost/latency math","Rollout"],
+  how:["Clarify users, tasks, volume, latency target, risk level and success metric.","Pick the least autonomy that works (Module 20); justify against alternatives.","Worked cost example (illustrative prices: $3 per million input tokens, $15 per million output, cache reads at one tenth): 10,000 conversations/day × 6 model calls × (4,000 in + 500 out tokens) = 240M input + 30M output tokens/day ≈ $720 + $450 = $1,170/day. With 80% of input served from cache: input ≈ $144 + $58 = $202, total ≈ $652/day.","Latency budget: list every step’s p95 and make sure the sum fits the target; parallelize what you can.","Name failure modes and the guardrail, eval or fallback for each."],
+  why:"This is the core round for Staff engineer and architect interviews.",
+  limits:"Prices and limits change; always say where numbers come from and recompute with current pricing.",
+  mistakes:["Jumping to components before requirements.","No numbers.","No failure modes."]},
+ builds:["m20","m27","m30","m36"],feeds:["m39","m40"],
+ lessons:[
+  ["Method card","One-page method you can recite.","design/method.md"],
+  ["Support agent","Full design with cost and latency math.","design/01_support.md"],
+  ["Incident triage agent","Logs, tickets, runbooks, approvals.","design/02_triage.md"],
+  ["Enterprise RAG search","Permissions, freshness, multi-tenant.","design/03_rag_search.md"],
+  ["Coding agent","Sandbox, tests, review gates.","design/04_coding.md"]
+ ],
+ done:["You can present any of the four designs in 45 minutes, with numbers and failure modes"],
+ terms:["requirements","non-functional requirements","latency budget","cost model","failure mode","trade-off","SLO"],
+ code:{cap:"design/cost.py: the cost math from the example",src:`convs, calls = 10_000, 6
+inp, out = 4_000, 500                       # tokens per call
+price_in, price_out, price_cache = 3, 15, 0.30   # $ per million (illustrative)
+
+in_tok = convs * calls * inp                # 240,000,000
+out_tok = convs * calls * out               #  30,000,000
+base = in_tok/1e6*price_in + out_tok/1e6*price_out
+cached = (0.2*in_tok/1e6*price_in + 0.8*in_tok/1e6*price_cache
+          + out_tok/1e6*price_out)
+print(f"no cache \${base:,.0f}/day   80% cached \${cached:,.0f}/day")`},
+ on:[],
+ iq:{q:[["Novice","How would you design an AI support bot?"],["Beginner","What would you measure?"],["Advanced","Where would this design fail first, and what’s your mitigation?"],["Staff","Design it for 10× traffic and three business units, and tell me what you’d build as shared platform."]],
+   crux:"Requirements first, least autonomy that works, numbers for cost and latency, a named failure mode with a mitigation for each risk, and evals that prove it."},
+ links:["effective","evals","caching"]},
+
+{id:"m39",part:"9",title:"Capstone project",lv:5,time:"3–4 weeks",
+ adds:"One real system that uses every pillar, with numbers you can show.",
+ concept:{
+  one:"The capstone is one real agentic system, built end to end, that proves you can combine every pillar and measure the result.",
+  analogy:"A thesis defense: not ‘I read about it’ but ‘here is what I built, how I measured it, and what I learned when it broke’.",
+  flow:["Real problem","Design doc","Core agent + tools","Knowledge (RAG)","Evals + guardrails","Ship + measure"],
+  how:["Pick a real task with real users and a clear definition of done.","Write a design doc using the Module 38 method.","Build: agent loop, at least 3 tools, one through your own MCP server, RAG over real documents.","Add evals, tracing, injection tests, approvals, and a cost report.","Present: demo, 60-second pitch, and three numbers (accuracy, cost per task, p95 latency)."],
+  why:"Interviews at senior levels probe real decisions and evidence; a capstone (or a production project you led) supplies both.",
+  limits:"Scope creep kills capstones; ship a narrow version first.",
+  mistakes:["A demo with no evals.","No numbers.","Hiding what failed."]},
+ builds:["m38"],feeds:["m40"],
+ lessons:[
+  ["Problem statement","Users, task, done criteria.","capstone/PROBLEM.md"],
+  ["Design doc","Method, diagram, numbers, risks.","capstone/DESIGN.md"],
+  ["Build","Agent, tools, MCP server, RAG.","capstone/src/"],
+  ["Trust","Evals, tracing, guardrails, approvals.","capstone/evals/"],
+  ["Ship","Endpoint, cost report, README.","capstone/README.md"]
+ ],
+ done:["Demo, 60-second pitch, and accuracy / cost per task / p95 latency numbers"],
+ terms:["design doc","success metric","trade-off","architecture diagram","postmortem"],
+ code:null,on:[],
+ iq:{q:[["Novice","Tell me about something you built."],["Beginner","What was hardest?"],["Advanced","What failed in production and how did you fix it?"],["Staff","What would change at 100× traffic, and what would you turn into a shared platform?"]],
+   crux:"Show decisions and evidence: why this design, what you measured, what broke, and what you’d change at scale."},
+ links:["effective","evals"]},
+
+{id:"m40",part:"9",title:"Interview mastery",lv:5,time:"2–3 weeks, then ongoing",
+ adds:"You can explain every pillar at every level, and defend designs under pressure.",
+ concept:{
+  one:"Interview mastery is turning everything above into clear, fast answers at the right depth, plus design and leadership stories, practiced out loud.",
+  analogy:"A pilot’s checklist and simulator hours: knowledge isn’t enough; you rehearse until the right response is automatic under stress.",
+  flow:["Concept drills","Design rounds","Deep-dive on your project","Leadership stories","Mock interviews","Review & repeat"],
+  how:["Concept drills: a one-minute answer for every module’s question on this map, at all four levels.","Design rounds: the Module 38 method on new prompts, timed.","Project deep-dive: your capstone or a production system you led.","Leadership: influence across teams, decisions under ambiguity, mentoring, disagreement.","Separate tracks you still need: coding/DSA rounds and company-specific behavioral prep."],
+  why:"Knowing and explaining are different skills; interviews test the second.",
+  limits:"No course guarantees an offer or a level; loops differ by company and are leveled on demonstrated scope.",
+  mistakes:["Reading answers instead of saying them out loud.","Skipping the coding round prep."]},
+ builds:["m39"],feeds:[],
+ lessons:[
+  ["Drill deck","All module questions as flashcards.","interview/drills.md"],
+  ["Timed designs","Four designs, 45 minutes each, recorded.","interview/designs/"],
+  ["Project story","STAR format with numbers.","interview/project.md"],
+  ["Leadership stories","Five stories: influence, conflict, ambiguity, mentoring, failure.","interview/leadership.md"],
+  ["Mocks","Weekly mock with feedback.","interview/mocks.md"]
+ ],
+ done:["You answer any module’s question at Staff depth in under two minutes, out loud"],
+ terms:["system design round","deep-dive","STAR","leadership signals","leveling"],
+ code:null,on:[],
+ iq:{q:[["Novice","What is agentic AI?"],["Beginner","Explain a design you’d use for X."],["Advanced","Where would this design fail first?"],["Staff","How would you set standards for agent quality and safety across the company?"]],
+   crux:"Staff answers move from ‘how I’d build it’ to ‘how we decide, measure and govern it’, with numbers and failure modes at every step."},
+ links:["academy","effective","evals"]}
+);
+
+const byId = Object.fromEntries(M.map(m=>[m.id,m]));
+const partOf = id => PARTS.find(p=>p.id===id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let done = {};
+try { done = JSON.parse(localStorage.getItem("aicm2-done")||"{}") || {}; } catch(e){ done = {}; }
+function saveDone(){ try{ localStorage.setItem("aicm2-done", JSON.stringify(done)); }catch(e){} }
+function dots(n){ let s='<span class="dots" aria-hidden="true">'; for(let i=1;i<=5;i++) s+=`<b class="${i<=n?'on':''}"></b>`; return s+'</span>'; }
+function modChip(id){ const m=byId[id]; const p=partOf(m.part); return `<button class="chip mod" style="--pc:var(${p.c})" data-go="${id}"><span class="n">${id.slice(1)}</span>${esc(m.title)}</button>`; }
+
+function renderNav(cur){
+  let h=`<button class="navbtn" style="--pc:var(--accent)" data-go="overview" aria-current="${cur==='overview'}"><span class="num">◆</span>Overview: how the pillars stack</button>`;
+  PARTS.forEach(p=>{
+    h+=`<div class="partlbl" style="--pc:var(${p.c})">${p.id} · ${esc(p.name)}</div>`;
+    M.filter(m=>m.part===p.id).forEach(m=>{
+      h+=`<button class="navbtn ${done[m.id]?'done':''}" style="--pc:var(${p.c})" data-go="${m.id}" aria-current="${cur===m.id}"><span class="num">${m.id.slice(1)}</span><span>${esc(m.title)}</span><span class="tick" aria-label="${done[m.id]?'done':'not done'}"></span></button>`;
+    });
+  });
+  document.getElementById("nav").innerHTML=h;
+  const n=M.filter(m=>done[m.id]).length;
+  document.getElementById("progtxt").textContent=`${n} of ${M.length} done`;
+  document.getElementById("progbar").style.width=(n/M.length*100)+"%";
+}
+
+function renderOverview(){
+  const stage=(h,s,ids)=>`<div class="stage"><div class="sh">${h}</div><div class="ss">${s}</div><div class="chips">${ids.map(modChip).join("")}</div></div>`;
+  const layers = PARTS.map(p=>{const ms=M.filter(m=>m.part===p.id);return `<button class="layer" style="--pc:var(${p.c})" data-go="${ms[0].id}"><span><span class="ln">${esc(p.layer)}</span><span class="lp">Pillar ${p.id} · ${esc(p.name)}</span></span><span>${esc(p.adds)}</span><span class="lc">${ms[0].id.slice(1)}–${ms[ms.length-1].id.slice(1)}</span></button>`}).join("");
+  return `<div class="wrap" style="--pc:var(--accent)">
+  <div class="eyebrow">Course map, version 2</div>
+  <h2 class="title">Every pillar, taught as a concept, each one adding to the last</h2>
+  <p class="lead">Each module opens with the concept itself: the idea in one line, an everyday analogy, how it works step by step, why it matters, where it breaks, and the usual mistakes. Then come labs, the exit check, old vs now, interview questions, and official sources.</p>
+  <h3>How the pillars stack</h3>
+  <p class="note" style="margin-top:-4px">Read top to bottom: each layer adds one capability to the system you’re building. Click a layer to start it.</p>
+  <div class="stack">${layers}</div>
+  <h3>How to use this map</h3>
+  <div class="rules">
+    <div class="rule"><b>Concept first</b>Read the concept card until you can explain it to a friend without looking.</div>
+    <div class="rule"><b>Run, see output, next</b>Each lesson is one runnable file. Run it, read the output, change one thing.</div>
+    <div class="rule"><b>Pass the exit check</b>Don’t start the next module until “Done when” is true.</div>
+    <div class="rule"><b>Old vs now</b><span class="tag old">OLD</span> marks advice you’ll still see online, with what replaced it.</div>
+  </div>
+  <h3>One request, end to end</h3>
+  <p class="note" style="margin-top:-4px">Where each pillar shows up when a finished agent handles a single request.</p>
+  <div class="flow">
+    ${stage("1 · Request in","Screened and authorized",["m31","m33"])}
+    ${stage("2 · The brain","Right model, right context",["m06","m10","m19"])}
+    ${stage("3 · Reaches out","Tools, knowledge, other agents",["m16","m23","m13","m24"])}
+    ${stage("4 · Answer out","Typed, grounded, approved",["m11","m17"])}
+    ${stage("5 · Watched","Measured, traced, costed",["m28","m35","m36"])}
+  </div>
+  <h3>Legend</h3>
+  <div class="legend">
+    ${[1,2,3,4,5].map(n=>`<span class="lvl" style="--pc:var(--accent)">${dots(n)} ${LV[n]}</span>`).join("")}
+    <span><span class="tag old">OLD</span>outdated practice</span><span><span class="tag now">NOW</span>what replaced it</span>
+  </div>
+  <p class="note" style="margin-top:18px">Pace is a rough guide: about 10–12 months at an hour a day. Versions, specs and dates were checked on 15 Nov 2026 against the official sources linked in each module. Coding/DSA rounds and company-specific behavioral prep are separate tracks (see Module 40).</p>
+  <div class="foot"><span></span><button class="btn primary" style="--pc:var(--p0)" data-go="m00">Start Module 00 →</button></div>
+  </div>`;
+}
+
+function renderConcept(c){
+  const flow = c.flow.map((f,i)=>`${i?'<span class="ar" aria-hidden="true">→</span>':''}<span class="fs">${esc(f)}</span>`).join("");
+  return `<section class="concept" aria-label="Concept">
+    <h3 class="ch">The concept</h3>
+    <div class="one">${esc(c.one)}</div>
+    <div class="analogy"><span class="k">Think of it as</span><span>${esc(c.analogy)}</span></div>
+    <div><div class="mk">The flow</div><div class="flowstrip">${flow}</div></div>
+    <div><div class="mk">How it works</div><ol class="how">${c.how.map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol></div>
+    <div class="wl"><div class="why"><span class="k">Why it matters</span>${esc(c.why)}</div><div class="lim"><span class="k">Where it breaks</span>${esc(c.limits)}</div></div>
+    <div><div class="mk">Common mistakes</div><ul class="mist">${c.mistakes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  </section>`;
+}
+
+function renderModule(m){
+  const p=partOf(m.part), i=M.indexOf(m), prev=M[i-1], next=M[i+1];
+  const conn = `<div class="connect"><span>Builds on</span>${m.builds.length?`<span class="chips">${m.builds.map(modChip).join("")}</span>`:"<span>nothing, start here</span>"}<span>Unlocks</span>${m.feeds.length?`<span class="chips">${m.feeds.map(modChip).join("")}</span>`:"<span>the job</span>"}</div>`;
+  const lessons = `<ol class="lessons">${m.lessons.map(l=>`<li><span class="lt">${esc(l[0])}</span><span class="ld">${esc(l[1])}</span><span class="lab">${esc(l[2])}</span></li>`).join("")}</ol>`;
+  const code = m.code?`<h3>Code peek</h3><div class="codebox"><div class="cap"><span>${esc(m.code.cap)}</span><button class="copy" data-copy="${m.id}">Copy</button></div><pre><code>${esc(m.code.src)}</code></pre></div>`:"";
+  const on = m.on.length?`<h3>Old vs now</h3><table class="on"><tbody>${m.on.map(r=>`<tr><td><span class="tag old">OLD</span><span class="oldtxt">${esc(r[0])}</span></td><td><span class="tag now">NOW</span>${esc(r[1])}</td></tr>`).join("")}</tbody></table>`:"";
+  const iq = `<h3>Interview: one question, asked four ways</h3><div class="iq">${m.iq.q.map(r=>`<div class="row"><span class="who">${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("")}</div><div class="crux"><b>The crux.</b> ${esc(m.iq.crux)}</div>`;
+  const src = `<h3>Official sources</h3><ul class="src">${m.links.map(k=>`<li><a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a></li>`).join("")}</ul>`;
+  return `<div class="wrap" style="--pc:var(${p.c})">
+  <div class="eyebrow">Pillar ${p.id} · ${esc(p.name)}</div>
+  <h2 class="title"><span style="font-family:var(--font-mono);font-size:.6em;color:var(--pc);vertical-align:.25em;margin-right:10px">${m.id.slice(1)}</span>${esc(m.title)}</h2>
+  <div class="meta"><span class="lvl">${dots(m.lv)} ${LV[m.lv]}</span><span>≈ ${esc(m.time)}</span><span>${m.lessons.length} lessons</span></div>
+  <div class="adds"><b>Adds to your system</b><span>${esc(m.adds)}</span></div>
+  ${conn}
+  ${renderConcept(m.concept)}
+  <h3>Lessons and lab files</h3>${lessons}
+  <div class="grid2" style="margin-top:22px">
+    <div class="card"><h4>Done when</h4><ul class="check">${m.done.map(d=>`<li><span>${esc(d)}</span></li>`).join("")}</ul></div>
+    <div class="card"><h4>Terms you must be able to explain</h4><div class="chips">${m.terms.map(t=>`<span class="chip term">${esc(t)}</span>`).join("")}</div></div>
+  </div>
+  ${code}${on}${iq}${src}
+  <div class="foot">
+    ${prev?`<button class="btn" data-go="${prev.id}">← ${prev.id.slice(1)} ${esc(prev.title)}</button>`:`<button class="btn" data-go="overview">← Overview</button>`}
+    <label class="mark"><input type="checkbox" id="mark-${m.id}" data-mark="${m.id}" ${done[m.id]?"checked":""}> Mark module ${m.id.slice(1)} done</label>
+    ${next?`<button class="btn primary" data-go="${next.id}">${next.id.slice(1)} ${esc(next.title)} →</button>`:""}
+  </div></div>`;
+}
+
+function show(id){
+  if(!byId[id]) id="overview";
+  renderNav(id);
+  const pane=document.getElementById("pane");
+  pane.innerHTML = id==="overview" ? renderOverview() : renderModule(byId[id]);
+  pane.scrollTop=0;
+  const cur=document.querySelector('.navbtn[aria-current="true"]');
+  if(cur && cur.scrollIntoView) cur.scrollIntoView({block:"nearest"});
+}
+function go(id){ if(location.hash.slice(1)===id){ show(id); } else { location.hash=id; } }
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]"); if(g){ e.preventDefault(); go(g.dataset.go); return; }
+  const c=e.target.closest("[data-copy]");
+  if(c){ const m=byId[c.dataset.copy]; try{ navigator.clipboard.writeText(m.code.src).then(()=>{c.textContent="Copied";setTimeout(()=>c.textContent="Copy",1500)},()=>{c.textContent="Select and copy";}); }catch(err){ c.textContent="Select and copy"; } }
+});
+document.addEventListener("change",e=>{
+  const t=e.target.closest("[data-mark]"); if(!t) return;
+  done[t.dataset.mark]=t.checked; saveDone(); renderNav(t.dataset.mark);
+});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)||"overview"));
+show(location.hash.slice(1)||"overview");
+</script>
+</body>
+</html>
