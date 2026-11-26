@@ -218,3 +218,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==== 🔑 Secrets (course additions) ====
+.env.*
+!.env.example
+
+# ==== 🗄️ Local vector DBs (rebuilt from data) ====
+chroma_db/
+
+# ==== 💻 OS clutter ====
+Thumbs.db
+.DS_Store
